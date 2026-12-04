@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display-next), "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-sans-next), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-next), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-az-obsidian: #090909;
+  --color-az-dark: #0d0d0d;
+  --color-az-dark-card: #141414;
+  --color-az-logo-dark: #181D20;
+  --color-az-paper: #f4f4ec;
+  --color-az-paper-muted: #e8e8de;
+  --color-az-ink: #090909;
+  --color-az-ink-muted: #58584F;
+  --color-az-coral: #FF957A;
+  --color-az-coral-light: #FF9D7E;
+  --color-az-rose: #FF7A91;
+  --color-az-pink: #FF9EB5;
+  --color-az-crimson: #C41E45;
+  --color-az-vivid: #F72551;
+}
+
+@layer base {
+  html {
+    background-color: #f4f4ec;
+    color: #090909;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f4f4ec;
+    color: #090909;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #C41E45;
+    outline-offset: 2px;
+  }
+
+  :is([data-nav-surface="dark"], [data-surface="dark"], header, [role="tabpanel"], [role="dialog"])
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: #FF957A;
+  }
+
+  [data-nav-surface="coral"]
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: #090909;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes az-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.az-marquee-track {
+  animation: 34s linear infinite az-marquee;
+}
+
+@keyframes az-line-rise {
+  0% {
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.az-line-rise {
+  animation: az-line-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes az-highlight-wipe-dark {
+  0% {
+    background-size: 0% 100%;
+    color: #ffffff;
+  }
+  100% {
+    background-size: 100% 100%;
+    color: #090909;
+  }
+}
+
+@keyframes az-highlight-wipe-light {
+  0% {
+    background-size: 0% 100%;
+    color: #090909;
+  }
+  100% {
+    background-size: 100% 100%;
+    color: #090909;
+  }
+}
+
+@keyframes az-highlight-wipe-obsidian {
+  0% {
+    background-size: 0% 100%;
+    color: #090909;
+  }
+  100% {
+    background-size: 100% 100%;
+    color: #ffffff;
+  }
+}
+
+.az-wipe-coral-dark {
+  animation: az-highlight-wipe-dark 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.az-wipe-coral-light {
+  animation: az-highlight-wipe-light 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.az-wipe-obsidian {
+  animation: az-highlight-wipe-obsidian 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@keyframes az-float-up {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes az-float-down {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+.az-float-up-slow {
+  animation: az-float-up 5.8s ease-in-out infinite;
+}
+
+.az-float-down-slow {
+  animation: az-float-down 6.2s ease-in-out infinite;
+}
+
+@keyframes az-pulse-soft {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.az-pulse-soft {
+  animation: az-pulse-soft 2.6s ease-in-out infinite;
+}
+
+@keyframes az-scale-x-pulse {
+  0%, 100% {
+    transform: scaleX(0.82);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+}
+
+.az-scale-x-pulse {
+  animation: az-scale-x-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes az-svg-draw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.45;
+  }
+  56%, 88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes az-svg-area {
+  0% {
+    opacity: 0.1;
+  }
+  56%, 88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes az-svg-endpoint {
+  0%, 52% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  62%, 88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes az-svg-ring {
+  0%, 54% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  68% {
+    opacity: 0.85;
+    transform: scale(1.55);
+  }
+  88%, 100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes az-svg-mid {
+  0%, 25% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  34%, 88% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.az-svg-draw {
+  stroke-dasharray: 100;
+  animation: az-svg-draw 4.4s ease-in-out infinite;
+}
+
+.az-svg-draw-delayed {
+  stroke-dasharray: 100;
+  animation: az-svg-draw 4.9s ease-in-out 0.55s infinite;
+}
+
+.az-svg-area {
+  animation: az-svg-area 4.4s ease-in-out infinite;
+}
+
+.az-svg-area-delayed {
+  animation: az-svg-area 4.9s ease-in-out 0.55s infinite;
+}
+
+.az-svg-endpoint {
+  animation: az-svg-endpoint 4.4s ease-out infinite;
+}
+
+.az-svg-endpoint-delayed {
+  animation: az-svg-endpoint 4.9s ease-out 0.55s infinite;
+}
+
+.az-svg-ring {
+  animation: az-svg-ring 4.4s ease-out infinite;
+}
+
+.az-svg-ring-delayed {
+  animation: az-svg-ring 4.9s ease-out 0.55s infinite;
+}
+
+.az-svg-mid-delayed {
+  animation: az-svg-mid 4.9s ease-out 0.55s infinite;
+}
+
+@keyframes az-beam-travel {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+.az-beam-travel {
+  animation: az-beam-travel 2.7s ease-in-out infinite;
+}
+
+@keyframes az-node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    border-color: rgba(255, 149, 122, 0.22);
+  }
+  35% {
+    transform: scale(1.06);
+    border-color: rgba(255, 149, 122, 0.75);
+  }
+}
+
+.az-node-pulse-0 {
+  animation: az-node-pulse 2.7s ease-in-out 0s infinite;
+}
+
+.az-node-pulse-1 {
+  animation: az-node-pulse 2.7s ease-in-out 0.9s infinite;
+}
+
+.az-node-pulse-2 {
+  animation: az-node-pulse 2.7s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .az-marquee-track,
+  .az-line-rise,
+  .az-wipe-coral-dark,
+  .az-wipe-coral-light,
+  .az-wipe-obsidian,
+  .az-float-up-slow,
+  .az-float-down-slow,
+  .az-pulse-soft,
+  .az-scale-x-pulse,
+  .az-svg-draw,
+  .az-svg-draw-delayed,
+  .az-svg-area,
+  .az-svg-area-delayed,
+  .az-svg-endpoint,
+  .az-svg-endpoint-delayed,
+  .az-svg-ring,
+  .az-svg-ring-delayed,
+  .az-svg-mid-delayed,
+  .az-beam-travel,
+  .az-node-pulse-0,
+  .az-node-pulse-1,
+  .az-node-pulse-2 {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
