@@ -109,18 +109,16 @@ export function Header() {
     <>
       {/* Sticky Transparent Full-Width Header with Persistent Obsidian-Black Floating Pills */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
-          open
-            ? 'bg-[#090909] border-b border-white/10 pointer-events-auto'
-            : 'bg-transparent pointer-events-none'
-        }`}
+        className={`fixed top-0 inset-x-0 z-50 transform-gpu transition-colors duration-200 ${open
+          ? 'bg-[#090909] border-b border-white/10 pointer-events-auto'
+          : 'bg-transparent pointer-events-none'
+          }`}
       >
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
           <nav
             aria-label="Primary navigation"
-            className={`flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center ${
-              open ? 'h-16' : 'py-3.5 sm:py-4'
-            }`}
+            className={`flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center ${open ? 'h-16' : 'py-3.5 sm:py-4'
+              }`}
           >
             {/* Zone 1 (Far Left Corner): AutomateZero Logo in Persistent Black Pill */}
             <div className="flex items-center justify-start shrink-0 pointer-events-auto">
@@ -128,11 +126,10 @@ export function Header() {
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
                 aria-label="AutomateZero Home"
-                className={`inline-flex items-center shrink-0 transition-all duration-200 max-w-[185px] sm:max-w-none ${
-                  open
-                    ? 'rounded-md'
-                    : 'rounded-full bg-[#0d0d0f]/95 supports-[backdrop-filter]:backdrop-blur-xl border border-white/[0.14] px-4 lg:px-5 h-11 md:h-[48px] lg:h-[52px] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.68)] hover:border-white/25'
-                }`}
+                className={`inline-flex items-center shrink-0 transition-all duration-200 max-w-[185px] sm:max-w-none ${open
+                  ? 'rounded-md'
+                  : 'rounded-full bg-[#0d0d0f]/96 border border-white/[0.14] px-4 lg:px-5 h-11 md:h-[48px] lg:h-[52px] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.68)] hover:border-white/25'
+                  }`}
               >
                 <BrandLogo variant="horizontal" size="sm" tone="on-dark" priority />
               </Link>
@@ -140,7 +137,7 @@ export function Header() {
 
             {/* Zone 2 (Dead Center): Persistent Black Floating Pill with 5 Clean Links */}
             <div className="hidden md:flex items-center justify-center pointer-events-auto">
-              <div className="inline-flex items-center gap-1 lg:gap-2 rounded-full px-3 lg:px-5 h-[48px] lg:h-[54px] bg-[#0d0d0f]/95 supports-[backdrop-filter]:backdrop-blur-xl border border-white/[0.14] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.68)]">
+              <div className="inline-flex items-center gap-1 lg:gap-2 rounded-full px-3 lg:px-5 h-[48px] lg:h-[54px] bg-[#0d0d0f]/96 border border-white/[0.14] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.68)]">
                 {NAV_ITEMS.map((item, idx) => {
                   const active = isRouteActive(item);
                   const href = item.hash ? `${item.path}#${item.hash}` : item.path;
@@ -151,11 +148,10 @@ export function Header() {
                       href={href}
                       onClick={(e) => handleLinkClick(e, item.path, item.hash)}
                       aria-current={active ? 'page' : undefined}
-                      className={`inline-flex items-center rounded-full px-3 lg:px-4 py-1.5 text-[13px] lg:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                        active
-                          ? 'text-white bg-white/[0.14]'
-                          : 'text-white/82 hover:text-white hover:bg-white/[0.08]'
-                      }`}
+                      className={`inline-flex items-center rounded-full px-3 lg:px-4 py-1.5 text-[13px] lg:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${active
+                        ? 'text-white bg-white/[0.14]'
+                        : 'text-white/82 hover:text-white hover:bg-white/[0.08]'
+                        }`}
                     >
                       {item.label}
                     </Link>
@@ -169,7 +165,7 @@ export function Header() {
               <Link
                 href="/#contact"
                 onClick={(e) => handleLinkClick(e, '/', 'contact')}
-                className="group hidden md:inline-flex items-center gap-2.5 lg:gap-3 rounded-full pl-4 lg:pl-5 pr-1.5 h-[48px] lg:h-[52px] text-[13px] lg:text-[15px] font-semibold whitespace-nowrap bg-[#0d0d0f]/95 backdrop-blur-xl text-white border border-white/[0.16] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.68)] hover:border-[#FF957A]/60 hover:bg-[#17171b] transition-all duration-200"
+                className="group hidden md:inline-flex items-center gap-2.5 lg:gap-3 rounded-full pl-4 lg:pl-5 pr-1.5 h-[48px] lg:h-[52px] text-[13px] lg:text-[15px] font-semibold whitespace-nowrap bg-[#0d0d0f]/96 text-white border border-white/[0.16] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.68)] hover:border-[#FF957A]/60 hover:bg-[#17171b] transition-all duration-200"
               >
                 <span>Let&apos;s Talk</span>
                 <span
@@ -187,7 +183,7 @@ export function Header() {
                 aria-expanded={open}
                 aria-controls="mobile-navigation"
                 aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0d0d0f]/95 backdrop-blur-xl text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.68)] hover:bg-[#1a1a1f] md:hidden transition-colors duration-200 cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0d0d0f]/96 text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.68)] hover:bg-[#1a1a1f] md:hidden transition-colors duration-200 cursor-pointer"
               >
                 <MenuToggleIcon open={open} className="size-5" duration={300} />
               </button>
@@ -208,7 +204,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 top-16 z-40 flex flex-col overflow-y-auto border-t border-white/10 bg-[#090909]/98 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 top-16 z-40 flex flex-col overflow-y-auto border-t border-white/10 bg-[#090909]/98 md:hidden"
           >
             <div className="flex min-h-full w-full flex-col justify-between gap-y-6 px-5 py-6">
               <div className="flex flex-col">
@@ -221,9 +217,8 @@ export function Header() {
                       ref={idx === 0 ? drawerFirstLinkRef : undefined}
                       href={href}
                       onClick={(e) => handleLinkClick(e, item.path, item.hash)}
-                      className={`border-b border-white/10 py-4 font-display text-xl font-semibold transition-colors ${
-                        active ? 'text-[#FF957A]' : 'text-white hover:text-[#FF957A]'
-                      }`}
+                      className={`border-b border-white/10 py-4 font-display text-xl font-semibold transition-colors ${active ? 'text-[#FF957A]' : 'text-white hover:text-[#FF957A]'
+                        }`}
                     >
                       {item.label}
                     </Link>

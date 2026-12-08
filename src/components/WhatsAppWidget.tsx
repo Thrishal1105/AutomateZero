@@ -122,7 +122,7 @@ export function WhatsAppWidget() {
   return (
     <div
       ref={widgetRef}
-      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end transform-gpu"
     >
       {/* Compact Quick-Chat Popup Card */}
       <AnimatePresence>

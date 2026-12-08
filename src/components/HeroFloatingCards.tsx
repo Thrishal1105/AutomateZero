@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { m, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import {
   Globe,
@@ -16,7 +17,7 @@ interface HeroFloatingCardsProps {
 }
 
 const CARD_BASE_CLASS =
-  'rounded-2xl border border-white/[0.11] bg-[#101012]/90 lg:backdrop-blur-md p-3.5 xl:p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)] transition-all duration-300 hover:border-[#FF957A]/40 hover:scale-[1.04]';
+  'rounded-2xl border border-white/[0.11] bg-[#101012]/95 p-3.5 xl:p-4 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:border-[#FF957A]/40 hover:scale-[1.04]';
 
 function WebsitesCardInner() {
   return (
@@ -78,83 +79,73 @@ function BusinessToolsCardInner() {
         </div>
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/[0.07] bg-[#0a0a0c] px-3 py-2.5">
-        <svg viewBox="0 0 180 48" className="w-full h-11 overflow-visible" aria-hidden="true">
-          <defs>
-            <linearGradient id="az-biz-line" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF9D7E" />
-              <stop offset="100%" stopColor="#FF7A91" />
-            </linearGradient>
-            <linearGradient id="az-biz-area" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FF8EA3" stopOpacity="0.26" />
-              <stop offset="100%" stopColor="#FF8EA3" stopOpacity="0" />
-            </linearGradient>
-            <radialGradient id="az-biz-dot-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFD2C2" stopOpacity="0.95" />
-              <stop offset="45%" stopColor="#FF8EA3" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#FF8EA3" stopOpacity="0" />
-            </radialGradient>
-          </defs>
+      <div className="relative mt-3 rounded-xl border border-white/[0.07] bg-[#0a0a0c] px-3 py-2.5 overflow-hidden">
+        <div className="relative">
+          <svg viewBox="0 0 180 48" className="w-full h-11 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="az-biz-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF9D7E" />
+                <stop offset="100%" stopColor="#FF7A91" />
+              </linearGradient>
+              <linearGradient id="az-biz-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FF8EA3" stopOpacity="0.26" />
+                <stop offset="100%" stopColor="#FF8EA3" stopOpacity="0" />
+              </linearGradient>
+            </defs>
 
-          {/* Subtle baseline guide */}
-          <path
-            d={linePath}
-            fill="none"
-            stroke="rgba(255, 157, 126, 0.1)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-
-          {/* Soft gradient fill */}
-          <path
-            d={areaPath}
-            fill="url(#az-biz-area)"
-            className="az-svg-area"
-          />
-
-          {/* Soft luminous glow trail */}
-          <path
-            d={linePath}
-            pathLength={100}
-            fill="none"
-            stroke="url(#az-biz-line)"
-            strokeOpacity="0.28"
-            strokeWidth="5"
-            strokeLinecap="round"
-            className="az-svg-draw"
-          />
-
-          {/* Primary minimalist flowing vector line */}
-          <path
-            d={linePath}
-            pathLength={100}
-            fill="none"
-            stroke="url(#az-biz-line)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="az-svg-draw"
-          />
-
-          {/* Bright glowing endpoint dot */}
-          <g
-            className="az-svg-endpoint"
-            style={{ transformOrigin: '166px 14px' }}
-          >
-            <circle cx="166" cy="14" r="11" fill="url(#az-biz-dot-glow)" />
-            <circle
-              cx="166"
-              cy="14"
-              r="7.2"
+            {/* Subtle baseline guide */}
+            <path
+              d={linePath}
               fill="none"
-              stroke="#FF9D7E"
-              strokeWidth="1.2"
-              className="az-svg-ring"
-              style={{ transformOrigin: '166px 14px' }}
+              stroke="rgba(255, 157, 126, 0.1)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
             />
-            <circle cx="166" cy="14" r="3.4" fill="#FF9D7E" />
-            <circle cx="166" cy="14" r="1.45" fill="#FFF3EE" />
-          </g>
-        </svg>
+
+            {/* Soft gradient fill */}
+            <path
+              d={areaPath}
+              fill="url(#az-biz-area)"
+              className="az-svg-area"
+            />
+
+            {/* Soft luminous glow trail */}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="url(#az-biz-line)"
+              strokeOpacity="0.28"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+
+            {/* Primary minimalist flowing vector line */}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="url(#az-biz-line)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* GPU-composited reveal curtain (avoids stroke-dashoffset repaints) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#0a0a0c] origin-right az-chart-curtain will-change-transform"
+          />
+
+          {/* Composited glowing endpoint dot & halo at (166, 14) on 180x48 viewBox */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute az-svg-endpoint will-change-transform"
+            style={{ left: '92.2%', top: '29.2%' }}
+          >
+            <span className="absolute -inset-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF8EA3]/30" />
+            <span className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FF9D7E]/80 az-svg-ring" />
+            <span className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF9D7E]" />
+          </span>
+        </div>
       </div>
     </>
   );
@@ -230,93 +221,80 @@ function DigitalMarketingCardInner() {
         </div>
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/[0.07] bg-[#0a0a0c] px-3 py-2.5">
-        <svg viewBox="0 0 180 48" className="w-full h-11 overflow-visible" aria-hidden="true">
-          <defs>
-            <linearGradient id="az-mkt-line" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF7A91" />
-              <stop offset="100%" stopColor="#FFA489" />
-            </linearGradient>
-            <linearGradient id="az-mkt-area" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FF8EA3" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#FF8EA3" stopOpacity="0" />
-            </linearGradient>
-            <radialGradient id="az-mkt-dot-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFE1D2" stopOpacity="0.95" />
-              <stop offset="45%" stopColor="#FFA489" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#FFA489" stopOpacity="0" />
-            </radialGradient>
-          </defs>
+      <div className="relative mt-3 rounded-xl border border-white/[0.07] bg-[#0a0a0c] px-3 py-2.5 overflow-hidden">
+        <div className="relative">
+          <svg viewBox="0 0 180 48" className="w-full h-11 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="az-mkt-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF7A91" />
+                <stop offset="100%" stopColor="#FFA489" />
+              </linearGradient>
+              <linearGradient id="az-mkt-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FF8EA3" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#FF8EA3" stopOpacity="0" />
+              </linearGradient>
+            </defs>
 
-          {/* Subtle baseline guide */}
-          <path
-            d={linePath}
-            fill="none"
-            stroke="rgba(255, 142, 163, 0.1)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-
-          {/* Soft gradient fill */}
-          <path
-            d={areaPath}
-            fill="url(#az-mkt-area)"
-            className="az-svg-area-delayed"
-          />
-
-          {/* Soft luminous glow trail */}
-          <path
-            d={linePath}
-            pathLength={100}
-            fill="none"
-            stroke="url(#az-mkt-line)"
-            strokeOpacity="0.28"
-            strokeWidth="5"
-            strokeLinecap="round"
-            className="az-svg-draw-delayed"
-          />
-
-          {/* Primary minimalist flowing vector S-curve */}
-          <path
-            d={linePath}
-            pathLength={100}
-            fill="none"
-            stroke="url(#az-mkt-line)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            className="az-svg-draw-delayed"
-          />
-
-          {/* Mid-curve progress dot */}
-          <circle
-            cx="96"
-            cy="24"
-            r="2.8"
-            fill="#FF9EB5"
-            className="az-svg-mid-delayed"
-            style={{ transformOrigin: '96px 24px' }}
-          />
-
-          {/* Bright glowing endpoint dot */}
-          <g
-            className="az-svg-endpoint-delayed"
-            style={{ transformOrigin: '168px 11px' }}
-          >
-            <circle cx="168" cy="11" r="11" fill="url(#az-mkt-dot-glow)" />
-            <circle
-              cx="168"
-              cy="11"
-              r="7"
+            {/* Subtle baseline guide */}
+            <path
+              d={linePath}
               fill="none"
-              stroke="#FFA489"
-              strokeWidth="1.2"
-              className="az-svg-ring-delayed"
-              style={{ transformOrigin: '168px 11px' }}
+              stroke="rgba(255, 142, 163, 0.1)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
             />
-            <circle cx="168" cy="11" r="3.3" fill="#FFA489" />
-            <circle cx="168" cy="11" r="1.4" fill="#FFF3EE" />
-          </g>
-        </svg>
+
+            {/* Soft gradient fill */}
+            <path
+              d={areaPath}
+              fill="url(#az-mkt-area)"
+              className="az-svg-area-delayed"
+            />
+
+            {/* Soft luminous glow trail */}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="url(#az-mkt-line)"
+              strokeOpacity="0.28"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+
+            {/* Primary minimalist flowing vector S-curve */}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="url(#az-mkt-line)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* GPU-composited reveal curtain */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#0a0a0c] origin-right az-chart-curtain-delayed will-change-transform"
+          />
+
+          {/* Mid-curve progress dot at (96, 24) */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF9EB5] az-svg-mid-delayed"
+            style={{ left: '53.3%', top: '50%' }}
+          />
+
+          {/* Composited glowing endpoint dot & halo at (168, 11) */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute az-svg-endpoint-delayed will-change-transform"
+            style={{ left: '93.3%', top: '22.9%' }}
+          >
+            <span className="absolute -inset-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA489]/30" />
+            <span className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFA489]/80 az-svg-ring-delayed" />
+            <span className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA489]" />
+          </span>
+        </div>
       </div>
     </>
   );
@@ -328,8 +306,21 @@ function DigitalMarketingCardInner() {
  */
 export function HeroFloatingCards({ scrollProgress }: HeroFloatingCardsProps) {
   const reduced = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const cardScale = useTransform(scrollProgress, [0, 0.85], [1, 0.72]);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        el.classList.toggle('az-paused', !entries[0]?.isIntersecting);
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const cardOpacity = useTransform(scrollProgress, [0, 0.78], [1, 0.08]);
 
   const tlX = useTransform(scrollProgress, [0, 0.85], [0, -52]);
@@ -345,13 +336,16 @@ export function HeroFloatingCards({ scrollProgress }: HeroFloatingCardsProps) {
   const brY = useTransform(scrollProgress, [0, 0.85], [0, 32]);
 
   return (
-    <div className="pointer-events-none hidden lg:block absolute inset-0 z-20 mx-auto max-w-[1440px]">
+    <div
+      ref={containerRef}
+      className="pointer-events-none hidden lg:block absolute inset-0 z-20 mx-auto max-w-[1440px]"
+    >
       {/* Top-Left: Websites & Apps */}
       <m.div
         style={
           reduced
             ? undefined
-            : { x: tlX, y: tlY, scale: cardScale, opacity: cardOpacity }
+            : { x: tlX, y: tlY, opacity: cardOpacity, willChange: 'transform, opacity', contain: 'layout style' }
         }
         className="pointer-events-auto absolute top-[21%] left-[2%] xl:left-[4.5%] w-[206px] xl:w-[234px]"
       >
@@ -367,7 +361,7 @@ export function HeroFloatingCards({ scrollProgress }: HeroFloatingCardsProps) {
         style={
           reduced
             ? undefined
-            : { x: trX, y: trY, scale: cardScale, opacity: cardOpacity }
+            : { x: trX, y: trY, opacity: cardOpacity, willChange: 'transform, opacity', contain: 'layout style' }
         }
         className="pointer-events-auto absolute top-[21%] right-[2%] xl:right-[4.5%] w-[206px] xl:w-[234px]"
       >
@@ -383,7 +377,7 @@ export function HeroFloatingCards({ scrollProgress }: HeroFloatingCardsProps) {
         style={
           reduced
             ? undefined
-            : { x: blX, y: blY, scale: cardScale, opacity: cardOpacity }
+            : { x: blX, y: blY, opacity: cardOpacity, willChange: 'transform, opacity', contain: 'layout style' }
         }
         className="pointer-events-auto absolute bottom-[9%] left-[4%] xl:left-[7.5%] w-[212px] xl:w-[238px]"
       >
@@ -399,7 +393,7 @@ export function HeroFloatingCards({ scrollProgress }: HeroFloatingCardsProps) {
         style={
           reduced
             ? undefined
-            : { x: brX, y: brY, scale: cardScale, opacity: cardOpacity }
+            : { x: brX, y: brY, opacity: cardOpacity, willChange: 'transform, opacity', contain: 'layout style' }
         }
         className="pointer-events-auto absolute bottom-[9%] right-[4%] xl:right-[7.5%] w-[212px] xl:w-[238px]"
       >

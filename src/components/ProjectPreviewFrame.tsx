@@ -95,7 +95,7 @@ export function ProjectPreviewFrame({
           />
         ) : (
           <div
-            className={`w-full transition-all duration-200 rounded-xl border border-white/10 bg-[#090909] overflow-hidden shadow-xl ${
+            className={`w-full transition-[max-width] duration-200 rounded-xl border border-white/10 bg-[#090909] overflow-hidden shadow-xl ${
               viewport === 'mobile' ? 'max-w-[265px] mx-auto' : 'max-w-full'
             }`}
           >

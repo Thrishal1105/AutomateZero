@@ -127,7 +127,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${plusJakarta.variable} ${ibmPlexMono.variable} scroll-smooth`}
+      className={`${bricolage.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
     >
       <body
         suppressHydrationWarning

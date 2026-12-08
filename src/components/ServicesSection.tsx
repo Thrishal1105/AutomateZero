@@ -1,85 +1,38 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import {
   AnimatePresence,
   m,
-  type MotionValue,
-  useMotionValue,
-  useMotionValueEvent,
   useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
 } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import { SERVICE_CATEGORIES } from '@/data/siteContent';
 import { useUIState } from '@/context/UIStateContext';
 import { Button } from './ui/Button';
 import { HighlightWipe, Reveal, SectionBadge } from './ui/ScrollMotion';
-import { useHasScrolled } from './ui/useHasScrolled';
-
-const SERVICES_SPRING = { stiffness: 120, damping: 24, mass: 0.45 };
-
-function ServicesScrollTracker({
-  targetRef,
-  progress,
-}: {
-  targetRef: React.RefObject<HTMLElement | null>;
-  progress: MotionValue<number>;
-}) {
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ['start 0.95', 'start 0.32'],
-  });
-  const smooth = useSpring(scrollYProgress, SERVICES_SPRING);
-
-  useMotionValueEvent(smooth, 'change', (latest) => {
-    progress.set(latest);
-  });
-
-  useEffect(() => {
-    progress.set(smooth.get());
-  }, [progress, smooth]);
-
-  return null;
-}
 
 export function ServicesSection() {
   const reduced = useReducedMotion();
-  const hasScrolled = useHasScrolled();
   const { selectedServiceTab: activeServiceId, setSelectedServiceTab: setActiveServiceId } =
     useUIState();
 
-  const servicesRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const servicesSpring = useMotionValue(0);
-  const bannerY = useTransform(servicesSpring, [0, 1], [-16, 0]);
-  const panelY = useTransform(servicesSpring, [0, 1], [48, 0]);
-  const panelScale = useTransform(servicesSpring, [0, 1], [0.96, 1]);
 
   const activeService =
     SERVICE_CATEGORIES.find((s) => s.id === activeServiceId) ?? SERVICE_CATEGORIES[0];
 
   return (
     <section
-      ref={servicesRef}
       id="services"
       aria-labelledby="services-heading"
       className="scroll-mt-20 bg-[#f4f4ec] pb-20 sm:pb-28 overflow-x-clip"
     >
-      {hasScrolled && !reduced && (
-        <ServicesScrollTracker targetRef={servicesRef} progress={servicesSpring} />
-      )}
-
       <div
         data-nav-surface="coral"
         className="bg-gradient-to-br from-[#FFA88C] via-[#FF8EA3] to-[#FFA6B8] px-5 sm:px-8 pt-16 pb-24 sm:pt-20 sm:pb-28"
       >
-        <m.div
-          style={reduced ? undefined : { y: bannerY }}
-          className="mx-auto max-w-5xl text-center"
-        >
+        <div className="mx-auto max-w-5xl text-center">
           <Reveal>
             <SectionBadge tone="on-coral" align="center">
               Our Services
@@ -148,14 +101,11 @@ export function ServicesSection() {
               })}
             </div>
           </Reveal>
-        </m.div>
+        </div>
       </div>
 
       {/* Overlapping Floating Dark Panel */}
-      <m.div
-        style={reduced ? undefined : { y: panelY, scale: panelScale }}
-        className="mx-auto max-w-6xl px-5 sm:px-8 -mt-14 sm:-mt-16 origin-top"
-      >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 -mt-14 sm:-mt-16">
         <AnimatePresence mode="wait">
           <m.div
             key={activeService.id}
@@ -166,7 +116,7 @@ export function ServicesSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl bg-[#0d0d0d] text-white border border-white/[0.1] p-5 sm:p-9 lg:p-11 shadow-[0_28px_70px_-24px_rgba(9,9,9,0.45)]"
+            className="rounded-3xl bg-[#0d0d0d] text-white border border-white/[0.1] p-5 sm:p-9 lg:p-11 shadow-[0_18px_40px_-20px_rgba(9,9,9,0.4)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
               <div className="lg:col-span-6">
@@ -226,7 +176,7 @@ export function ServicesSection() {
             </div>
           </m.div>
         </AnimatePresence>
-      </m.div>
+      </div>
     </section>
   );
 }

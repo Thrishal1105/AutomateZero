@@ -26,7 +26,6 @@
     background-color: #f4f4ec;
     color: #090909;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -39,7 +38,12 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
     text-wrap: balance;
   }
@@ -49,13 +53,11 @@
     outline-offset: 2px;
   }
 
-  :is([data-nav-surface="dark"], [data-surface="dark"], header, [role="tabpanel"], [role="dialog"])
-    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  :is([data-nav-surface="dark"], [data-surface="dark"], header, [role="tabpanel"], [role="dialog"]) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline-color: #FF957A;
   }
 
-  [data-nav-surface="coral"]
-    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  [data-nav-surface="coral"] :is(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline-color: #090909;
   }
 }
@@ -72,6 +74,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -79,12 +82,14 @@
 
 .az-marquee-track {
   animation: 34s linear infinite az-marquee;
+  will-change: transform;
 }
 
 @keyframes az-line-rise {
   0% {
     transform: translate3d(0, 14px, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -99,6 +104,7 @@
     background-size: 0% 100%;
     color: #ffffff;
   }
+
   100% {
     background-size: 100% 100%;
     color: #090909;
@@ -110,6 +116,7 @@
     background-size: 0% 100%;
     color: #090909;
   }
+
   100% {
     background-size: 100% 100%;
     color: #090909;
@@ -121,6 +128,7 @@
     background-size: 0% 100%;
     color: #090909;
   }
+
   100% {
     background-size: 100% 100%;
     color: #ffffff;
@@ -128,30 +136,39 @@
 }
 
 .az-wipe-coral-dark {
-  animation: az-highlight-wipe-dark 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: az-highlight-wipe-dark 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  transform: translateZ(0);
 }
 
 .az-wipe-coral-light {
-  animation: az-highlight-wipe-light 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: az-highlight-wipe-light 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  transform: translateZ(0);
 }
 
 .az-wipe-obsidian {
-  animation: az-highlight-wipe-obsidian 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: az-highlight-wipe-obsidian 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  transform: translateZ(0);
 }
 
 @keyframes az-float-up {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -8px, 0);
   }
 }
 
 @keyframes az-float-down {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, 8px, 0);
   }
@@ -159,16 +176,21 @@
 
 .az-float-up-slow {
   animation: az-float-up 5.8s ease-in-out infinite;
+  will-change: transform;
 }
 
 .az-float-down-slow {
   animation: az-float-down 6.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes az-pulse-soft {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.55;
   }
+
   50% {
     opacity: 1;
   }
@@ -179,9 +201,12 @@
 }
 
 @keyframes az-scale-x-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scaleX(0.82);
   }
+
   50% {
     transform: scaleX(1);
   }
@@ -191,42 +216,50 @@
   animation: az-scale-x-pulse 3.4s ease-in-out infinite;
 }
 
-@keyframes az-svg-draw {
+@keyframes az-chart-curtain {
   0% {
-    stroke-dashoffset: 100;
-    opacity: 0.45;
-  }
-  56%, 88% {
-    stroke-dashoffset: 0;
+    transform: scaleX(1);
     opacity: 1;
   }
+
+  56%,
+  86% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+
   100% {
-    stroke-dashoffset: 0;
+    transform: scaleX(0);
     opacity: 0;
   }
 }
 
-@keyframes az-svg-area {
-  0% {
-    opacity: 0.1;
-  }
-  56%, 88% {
+@keyframes az-chart-reveal {
+
+  0%,
+  86% {
     opacity: 1;
   }
+
   100% {
-    opacity: 0;
+    opacity: 0.15;
   }
 }
 
 @keyframes az-svg-endpoint {
-  0%, 52% {
+
+  0%,
+  52% {
     opacity: 0;
     transform: scale(0.4);
   }
-  62%, 88% {
+
+  62%,
+  86% {
     opacity: 1;
     transform: scale(1);
   }
+
   100% {
     opacity: 0;
     transform: scale(0.5);
@@ -234,51 +267,59 @@
 }
 
 @keyframes az-svg-ring {
-  0%, 54% {
+
+  0%,
+  54% {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.65);
   }
+
   68% {
     opacity: 0.85;
-    transform: scale(1.55);
+    transform: scale(1.65);
   }
-  88%, 100% {
+
+  86%,
+  100% {
     opacity: 0;
-    transform: scale(1.75);
+    transform: scale(1.9);
   }
 }
 
 @keyframes az-svg-mid {
-  0%, 25% {
+
+  0%,
+  25% {
     opacity: 0;
     transform: scale(0.4);
   }
-  34%, 88% {
+
+  34%,
+  86% {
     opacity: 0.92;
     transform: scale(1);
   }
+
   100% {
     opacity: 0;
     transform: scale(0.4);
   }
 }
 
-.az-svg-draw {
-  stroke-dasharray: 100;
-  animation: az-svg-draw 4.4s ease-in-out infinite;
+.az-chart-curtain {
+  animation: az-chart-curtain 4.4s ease-in-out infinite;
 }
 
-.az-svg-draw-delayed {
-  stroke-dasharray: 100;
-  animation: az-svg-draw 4.9s ease-in-out 0.55s infinite;
+.az-chart-curtain-delayed {
+  animation: az-chart-curtain 4.9s ease-in-out 0.55s infinite;
 }
 
 .az-svg-area {
-  animation: az-svg-area 4.4s ease-in-out infinite;
+  animation: az-chart-reveal 4.4s ease-in-out infinite;
 }
 
 .az-svg-area-delayed {
-  animation: az-svg-area 4.9s ease-in-out 0.55s infinite;
+  animation: az-chart-reveal 4.9s ease-in-out 0.55s infinite;
 }
 
 .az-svg-endpoint {
@@ -305,6 +346,7 @@
   0% {
     transform: translate3d(-100%, 0, 0);
   }
+
   100% {
     transform: translate3d(260%, 0, 0);
   }
@@ -315,14 +357,38 @@
 }
 
 @keyframes az-node-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
-    border-color: rgba(255, 149, 122, 0.22);
+    opacity: 0.78;
   }
+
   35% {
     transform: scale(1.06);
-    border-color: rgba(255, 149, 122, 0.75);
+    opacity: 1;
   }
+}
+
+.az-paused .az-marquee-track,
+.az-paused .az-float-up-slow,
+.az-paused .az-float-down-slow,
+.az-paused .az-pulse-soft,
+.az-paused .az-scale-x-pulse,
+.az-paused .az-chart-curtain,
+.az-paused .az-chart-curtain-delayed,
+.az-paused .az-svg-area,
+.az-paused .az-svg-area-delayed,
+.az-paused .az-svg-endpoint,
+.az-paused .az-svg-endpoint-delayed,
+.az-paused .az-svg-ring,
+.az-paused .az-svg-ring-delayed,
+.az-paused .az-svg-mid-delayed,
+.az-paused .az-beam-travel,
+.az-paused .az-node-pulse-0,
+.az-paused .az-node-pulse-1,
+.az-paused .az-node-pulse-2 {
+  animation-play-state: paused !important;
 }
 
 .az-node-pulse-0 {
@@ -338,9 +404,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 
   .az-marquee-track,
   .az-line-rise,
@@ -351,8 +414,8 @@
   .az-float-down-slow,
   .az-pulse-soft,
   .az-scale-x-pulse,
-  .az-svg-draw,
-  .az-svg-draw-delayed,
+  .az-chart-curtain,
+  .az-chart-curtain-delayed,
   .az-svg-area,
   .az-svg-area-delayed,
   .az-svg-endpoint,

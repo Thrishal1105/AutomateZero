@@ -23,8 +23,8 @@ export function OffsetCard({
   const isDark = tone === 'dark';
 
   const rimClass = isDark
-    ? 'bg-gradient-to-br from-[#FF9B7D]/65 via-[#FF8EA3]/45 to-white/25 shadow-[0_28px_70px_-28px_rgba(9,9,9,0.45)]'
-    : 'bg-gradient-to-br from-[#FF9B7D]/65 via-[#FF8EA3]/45 to-black/15 shadow-[0_18px_46px_-26px_rgba(9,9,9,0.22)]';
+    ? 'bg-gradient-to-br from-[#FF9B7D]/65 via-[#FF8EA3]/45 to-white/25 shadow-[0_18px_38px_-22px_rgba(9,9,9,0.4)]'
+    : 'bg-gradient-to-br from-[#FF9B7D]/65 via-[#FF8EA3]/45 to-black/15 shadow-[0_14px_30px_-20px_rgba(9,9,9,0.2)]';
 
   const surfaceClass = isDark
     ? 'bg-[#0d0d0d] text-white'

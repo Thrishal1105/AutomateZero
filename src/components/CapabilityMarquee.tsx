@@ -8,7 +8,6 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from 'motion/react';
 import { useHasScrolled } from './ui/useHasScrolled';
@@ -64,19 +63,16 @@ function CapabilityMarqueeTracker({
     target: targetRef,
     offset: ['start end', 'end start'],
   });
-  const smooth = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.4,
-  });
 
-  useMotionValueEvent(smooth, 'change', (latest) => {
-    progress.set(latest);
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (progress.get() !== latest) {
+      progress.set(latest);
+    }
   });
 
   useEffect(() => {
-    progress.set(smooth.get());
-  }, [progress, smooth]);
+    progress.set(scrollYProgress.get());
+  }, [progress, scrollYProgress]);
 
   return null;
 }
@@ -85,8 +81,23 @@ export function CapabilityMarquee() {
   const reduced = useReducedMotion();
   const hasScrolled = useHasScrolled();
   const ref = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const progress = useMotionValue(0);
   const x = useTransform(progress, [0, 1], [0, -152]);
+
+  useEffect(() => {
+    const section = ref.current;
+    const track = trackRef.current;
+    if (!section || !track || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        track.classList.toggle('az-paused', !entries[0]?.isIntersecting);
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section
@@ -110,7 +121,10 @@ export function CapabilityMarquee() {
         style={reduced ? undefined : { x }}
         className="group flex overflow-hidden select-none"
       >
-        <div className="az-marquee-track flex shrink-0 items-center group-hover:[animation-play-state:paused]">
+        <div
+          ref={trackRef}
+          className="az-marquee-track flex shrink-0 items-center group-hover:[animation-play-state:paused]"
+        >
           <MarqueeRow />
           <MarqueeRow hidden />
         </div>

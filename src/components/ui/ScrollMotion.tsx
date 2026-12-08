@@ -1,21 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import {
-  m,
-  type MotionValue,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import { useHasScrolled } from './useHasScrolled';
+import React from 'react';
+import { m, useReducedMotion } from 'motion/react';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const CARD_SPRING = { stiffness: 135, damping: 26, mass: 0.45 };
 
 /**
  * Editorial section badge with expanding coral/dark hairline rules.
@@ -136,74 +124,40 @@ interface HighlightWipeProps {
 export function HighlightWipe({
   children,
   variant = 'coral',
-  surface = 'light',
   delay = 0.18,
   immediate = false,
 }: HighlightWipeProps) {
   const reduced = useReducedMotion();
   const isObsidian = variant === 'obsidian';
   const targetColor = isObsidian ? '#ffffff' : '#090909';
-  const initialColor = isObsidian
-    ? '#090909'
-    : surface === 'dark'
-      ? '#ffffff'
-      : '#090909';
 
   const bgGradient = isObsidian
     ? 'bg-[linear-gradient(95deg,#090909_0%,#18181b_100%)]'
     : 'bg-[linear-gradient(95deg,#FF9D7E_0%,#FF7A91_52%,#FF9EB5_100%)]';
 
-  const blurGlow = isObsidian
-    ? 'bg-[#090909]/25'
-    : 'bg-gradient-to-r from-[#FF9B7D]/30 via-[#FF7A91]/30 to-[#FF9EB5]/30';
-
   const shadowClass = isObsidian
     ? 'shadow-[0_14px_30px_-12px_rgba(9,9,9,0.5)]'
-    : 'shadow-[0_12px_32px_-10px_rgba(255,142,163,0.5)]';
+    : 'shadow-[0_12px_32px_-10px_rgba(255,142,163,0.45)]';
 
-  if (immediate) {
-    const cssWipeClass = isObsidian
-      ? 'az-wipe-obsidian'
-      : surface === 'dark'
-        ? 'az-wipe-coral-dark'
-        : 'az-wipe-coral-light';
+  const cssWipeClass = isObsidian ? 'az-wipe-obsidian' : 'az-wipe-coral-dark';
 
+  if (immediate && !reduced) {
     return (
-      <span className="relative inline">
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute -inset-x-1.5 -inset-y-1 rounded-2xl blur-md md:blur-xl ${blurGlow}`}
-        />
-        <span
-          style={reduced ? { backgroundSize: '100% 100%', color: targetColor } : undefined}
-          className={`relative box-decoration-clone rounded-lg sm:rounded-xl px-2 sm:px-3 py-0.5 bg-no-repeat bg-left ${bgGradient} ${shadowClass} ${reduced ? '' : cssWipeClass
-            }`}
-        >
-          {children}
-        </span>
+      <span
+        style={delay ? { animationDelay: `${delay}s` } : undefined}
+        className={`relative box-decoration-clone rounded-lg sm:rounded-xl px-2 sm:px-3 py-0.5 bg-no-repeat bg-left ${bgGradient} ${shadowClass} ${cssWipeClass}`}
+      >
+        {children}
       </span>
     );
   }
 
   return (
-    <span className="relative inline">
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-x-1.5 -inset-y-1 rounded-2xl blur-md md:blur-xl ${blurGlow}`}
-      />
-      <m.span
-        initial={
-          reduced
-            ? { backgroundSize: '100% 100%', color: targetColor }
-            : { backgroundSize: '0% 100%', color: initialColor }
-        }
-        whileInView={{ backgroundSize: '100% 100%', color: targetColor }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.72, delay, ease: EASE_SMOOTH }}
-        className={`relative box-decoration-clone rounded-lg sm:rounded-xl px-2 sm:px-3 py-0.5 bg-no-repeat bg-left ${bgGradient} ${shadowClass}`}
-      >
-        {children}
-      </m.span>
+    <span
+      style={{ backgroundSize: '100% 100%', color: targetColor }}
+      className={`relative box-decoration-clone rounded-lg sm:rounded-xl px-2 sm:px-3 py-0.5 bg-no-repeat bg-left ${bgGradient} ${shadowClass}`}
+    >
+      {children}
     </span>
   );
 }
@@ -249,66 +203,26 @@ export function Reveal({
 }) {
   const reduced = useReducedMotion();
 
-  if (reduced) {
+  if (reduced || !immediate) {
     return <div className={className}>{children}</div>;
   }
 
-  if (immediate) {
-    return (
-      <div
-        className={`az-line-rise ${className}`}
-        style={delay ? { animationDelay: `${delay}s` } : undefined}
-      >
-        {children}
-      </div>
-    );
-  }
-
   return (
-    <m.div
-      initial={{ y: 20 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: EASE_OUT_EXPO }}
-      className={className}
+    <div
+      className={`az-line-rise ${className}`}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
     >
       {children}
-    </m.div>
+    </div>
   );
 }
 
-function ScrollCardTracker({
-  targetRef,
-  progress,
-}: {
-  targetRef: React.RefObject<HTMLDivElement | null>;
-  progress: MotionValue<number>;
-}) {
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ['start 0.96', 'end 0.0'],
-  });
-  const smooth = useSpring(scrollYProgress, CARD_SPRING);
-
-  useMotionValueEvent(smooth, 'change', (latest) => {
-    progress.set(latest);
-  });
-
-  useEffect(() => {
-    progress.set(smooth.get());
-  }, [progress, smooth]);
-
-  return null;
-}
-
 /**
- * Scroll-linked scale/lift/fade wrapper that keeps DOM stable and only attaches
- * Motion scroll measurement after first scroll so initial load has zero layout thrashing.
+ * Scroll-safe card container preserving full immediate visibility without
+ * mid-scroll GPU layer promotion/demotion stalls.
  */
 export function ScrollCard({
   children,
-  exitStart = 0.78,
-  exitEnd = 0.99,
   className = '',
 }: {
   children: React.ReactNode;
@@ -316,23 +230,9 @@ export function ScrollCard({
   exitEnd?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-  const hasScrolled = useHasScrolled();
-  const ref = useRef<HTMLDivElement>(null);
-  // Neutral 0.5 plateau avoids animating or re-measuring offscreen cards until scroll starts.
-  const progress = useMotionValue(0.5);
-  const scale = useTransform(progress, [0, 0.18, exitStart, exitEnd], [0.94, 1, 1, 0.88]);
-  const y = useTransform(progress, [0, 0.18, exitStart, exitEnd], [26, 0, 0, -16]);
-
   return (
-    <div ref={ref} className={className}>
-      {hasScrolled && !reduced && <ScrollCardTracker targetRef={ref} progress={progress} />}
-      <m.div
-        style={reduced ? undefined : { scale, y }}
-        className="h-full origin-center"
-      >
-        {children}
-      </m.div>
+    <div className={className}>
+      <div className="h-full">{children}</div>
     </div>
   );
 }
