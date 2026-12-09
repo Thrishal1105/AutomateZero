@@ -81,8 +81,14 @@
 }
 
 .az-marquee-track {
-  animation: 34s linear infinite az-marquee;
+  animation: 20s linear infinite az-marquee;
   will-change: transform;
+}
+
+.az-marquee-group:hover .az-marquee-track,
+.az-marquee-group:focus-within .az-marquee-track,
+.az-marquee-track.az-paused {
+  animation-play-state: paused !important;
 }
 
 @keyframes az-line-rise {
@@ -97,57 +103,6 @@
 
 .az-line-rise {
   animation: az-line-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes az-highlight-wipe-dark {
-  0% {
-    background-size: 0% 100%;
-    color: #ffffff;
-  }
-
-  100% {
-    background-size: 100% 100%;
-    color: #090909;
-  }
-}
-
-@keyframes az-highlight-wipe-light {
-  0% {
-    background-size: 0% 100%;
-    color: #090909;
-  }
-
-  100% {
-    background-size: 100% 100%;
-    color: #090909;
-  }
-}
-
-@keyframes az-highlight-wipe-obsidian {
-  0% {
-    background-size: 0% 100%;
-    color: #090909;
-  }
-
-  100% {
-    background-size: 100% 100%;
-    color: #ffffff;
-  }
-}
-
-.az-wipe-coral-dark {
-  animation: az-highlight-wipe-dark 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-  transform: translateZ(0);
-}
-
-.az-wipe-coral-light {
-  animation: az-highlight-wipe-light 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-  transform: translateZ(0);
-}
-
-.az-wipe-obsidian {
-  animation: az-highlight-wipe-obsidian 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-  transform: translateZ(0);
 }
 
 @keyframes az-float-up {
@@ -407,9 +362,6 @@
 
   .az-marquee-track,
   .az-line-rise,
-  .az-wipe-coral-dark,
-  .az-wipe-coral-light,
-  .az-wipe-obsidian,
   .az-float-up-slow,
   .az-float-down-slow,
   .az-pulse-soft,
