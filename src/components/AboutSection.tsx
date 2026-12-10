@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
 import { ABOUT_CONTENT, BRAND, TEAM_MEMBERS, type TeamMemberProfile } from '@/data/siteContent';
+import { CloudinaryImage } from './ui/CloudinaryImage';
 import {
   HighlightWipe,
   Reveal,
@@ -11,7 +11,7 @@ import {
 function FounderAvatar({ member }: { member: TeamMemberProfile }) {
   return (
     <div className="relative w-[82px] h-[96px] sm:w-[106px] sm:h-[124px] shrink-0 overflow-hidden rounded-xl bg-[#e7e5da] border border-black/[0.06]">
-      <Image
+      <CloudinaryImage
         src={member.avatar}
         alt={`${member.name} — ${member.subheading}`}
         width={106}

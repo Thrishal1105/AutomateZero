@@ -1,3 +1,5 @@
+import { CLOUDINARY_MEDIA } from '@/lib/cloudinary';
+
 export type ServiceId =
   | 'web-development'
   | 'business-solutions'
@@ -85,8 +87,8 @@ export const BRAND = {
     horizontalLogo: '/assets/brand/logoline_transparent.webp',
     symbolLogo: '/assets/brand/symbol-logo.png',
     ogImage: '/assets/brand/og-automatezero.png',
-    founderThrishal: '/assets/founders/thrishal.webp',
-    founderSrinivas: '/assets/founders/srinivas.webp',
+    founderThrishal: CLOUDINARY_MEDIA.founders.thrishal,
+    founderSrinivas: CLOUDINARY_MEDIA.founders.srinivas,
   },
 } as const;
 
@@ -98,7 +100,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     focusAreas:
       'Digital Marketing · Advertising · SEO Optimization · Business Automation',
     avatar: BRAND.assets.founderThrishal,
-    linkedinUrl: 'https://www.linkedin.com/in/dharshanoj-thrishal/',
+    linkedinUrl: 'https://www.linkedin.com/in/dharshanojthrishal/',
   },
   {
     name: 'Patti Srinivas',
@@ -299,7 +301,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Responsive layout across mobile and desktop screens',
     ],
     previewVariant: 'photo-studio',
-    screenshotSrc: null,
+    screenshotSrc: CLOUDINARY_MEDIA.projects.photoStudio,
     liveUrl: null,
     assetNote:
       'Interactive concept layout preview shown. Verified project screenshots and live link can be added directly to the project record when ready.',
@@ -325,7 +327,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Business information and customer enquiry presentation',
     ],
     previewVariant: 'jewellery-concept',
-    screenshotSrc: null,
+    screenshotSrc: CLOUDINARY_MEDIA.projects.jewelleryConcept,
     liveUrl: null,
     assetNote:
       'Concept demonstration created by AutomateZero (not a commissioned client project). Interactive preview frame shown; live demo URL can be attached when hosted.',

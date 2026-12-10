@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Monitor, Smartphone, Camera, Gem } from 'lucide-react';
 import type { PortfolioProject } from '@/data/siteContent';
+import { CloudinaryImage } from './ui/CloudinaryImage';
 
 interface ProjectPreviewFrameProps {
   project: PortfolioProject;
@@ -84,10 +85,12 @@ export function ProjectPreviewFrame({
         }`}
       >
         {showRealScreenshot && project.screenshotSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <CloudinaryImage
             src={project.screenshotSrc}
             alt={`${project.name} website screenshot`}
+            width={1200}
+            height={750}
+            sizes="(max-width: 1024px) 100vw, 58vw"
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={() => setImgFailed(true)}
