@@ -215,7 +215,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Business dashboards',
       'Customer Relationship Management (CRM)',
       'Enquiry and lead management systems',
-      'Custom management applications',
+      'Booking management systems',
     ],
     benefit:
       'When business information and activities are organized, it becomes easier to track work, manage customers, and make informed decisions.',
