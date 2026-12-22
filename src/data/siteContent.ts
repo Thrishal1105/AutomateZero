@@ -191,7 +191,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Rapid Prototyping and MVPs',
     ],
     benefit:
-      'A professional website helps customers understand your business, explore your offerings, and contact you whenever they need your services.',
+      'Help customers discover your services, browse products and contact you easily.',
     ctaLabel: 'Build Your Website',
   },
   {
@@ -218,7 +218,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Booking management systems',
     ],
     benefit:
-      'When business information and activities are organized, it becomes easier to track work, manage customers, and make informed decisions.',
+      'Manage content, bookings and enquiries from one place.',
     ctaLabel: 'Improve Your Business Operations',
   },
   {
@@ -245,7 +245,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Digital marketing support',
     ],
     benefit:
-      'A stronger online presence helps customers discover your business, understand what you offer, and find ways to contact you.',
+      'Help customers find your business through search, Google Maps and relevant campaigns.',
     ctaLabel: 'Improve Your Online Visibility',
   },
   {
@@ -274,7 +274,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Custom AI-assisted solutions',
     ],
     benefit:
-      'Automation can reduce repetitive manual work, improve response consistency, and help businesses manage routine activities more efficiently.',
+      'Save time on repeated tasks and make customer follow-ups more consistent.',
     ctaLabel: 'Explore Automation Solutions',
   },
 ];
@@ -337,21 +337,23 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const WHY_AUTOMATEZERO: WhyItem[] = [
   {
     title: 'Solutions Built Around Your Needs',
-    description: 'We understand your requirements before recommending a solution.',
+    description:
+      'We understand your business goals and recommend only the features you need.',
   },
   {
     title: 'Practical and Budget-Conscious Planning',
     description:
-      'We focus on delivering useful solutions that make sense for your business and budget.',
+      'We plan around your budget, with clear scope and room to grow.',
   },
   {
     title: 'Technology With a Purpose',
-    description: 'We use modern tools and technology to solve real business challenges.',
+    description:
+      'We build tools that simplify enquiries, content updates, and daily operations.',
   },
   {
     title: 'Clear Communication & Support',
     description:
-      'We keep you informed and can discuss ongoing support and improvements based on your requirements.',
+      'We explain progress clearly and discuss maintenance and support based on your needs.',
   },
 ];
 

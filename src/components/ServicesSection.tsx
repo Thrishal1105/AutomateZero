@@ -129,9 +129,11 @@ export function ServicesSection() {
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
                   {activeService.pageCopy}
                 </p>
-                <div className="mt-6 pt-5 border-t border-white/10">
-                  <p className="text-sm leading-relaxed text-white/65">
-                    <span className="font-semibold text-white">Business Value: </span>
+                <div className="mt-6 rounded-xl border border-[#FF957A]/20 bg-[#FF957A]/[0.07] px-4 py-3.5 sm:px-5 sm:py-4">
+                  <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#FF957A]">
+                    Business Value
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/90">
                     {activeService.benefit}
                   </p>
                 </div>
