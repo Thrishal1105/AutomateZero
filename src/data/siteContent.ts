@@ -73,7 +73,7 @@ export const BRAND = {
     'We help businesses grow through website development, digital marketing, business solutions, and automation.',
   copyright: '© 2026 AutomateZero. All Rights Reserved.',
   email: 'automatezero11@gmail.com',
-  location: 'Hyderabad',
+  location: 'Wanaparthy, Telangana, India',
   whatsapp: {
     display: '+91 93475 21582',
     digits: '919347521582',
@@ -159,7 +159,7 @@ export function getConfiguredSiteUrl(): string | null {
 export const HERO_CONTENT = {
   headline: 'We Build Digital Solutions That Move Your Business Forward.',
   supportingCopy:
-    'AutomateZero helps businesses build a strong digital presence, connect with more customers, and simplify everyday operations through websites, digital marketing, and intelligent automation.',
+    'AutomateZero helps small and local businesses grow online with affordable websites, custom applications, digital marketing, and intelligent automation, making it easier to reach customers and simplify everyday operations.',
   primaryCta: "Let's Discuss Your Project",
   secondaryCta: 'Explore Our Work',
 } as const;
@@ -378,9 +378,9 @@ export const ABOUT_CONTENT = {
 
 export const ROUTE_SEO: Record<string, RouteSeo> = {
   '/': {
-    title: 'AutomateZero | Your Digital Growth Partner',
+    title: 'AutomateZero | Website Development, Digital Marketing & Automation',
     description:
-      'AutomateZero helps businesses build a strong digital presence, connect with more customers, and simplify everyday operations through websites, digital marketing, and automation.',
+      'AutomateZero helps small and local businesses grow online with affordable websites, custom applications, digital marketing, and intelligent automation, making it easier to reach customers and simplify everyday operations.',
   },
   '/work': {
     title: 'Our Projects & Website Portfolio | AutomateZero',

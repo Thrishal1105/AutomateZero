@@ -134,9 +134,8 @@ export function ContactFormSection({
   };
 
   const buildMailtoHref = (): string => {
-    const subject = `Project Enquiry — ${
-      values.company.trim() || selectedServiceTitle || BRAND.name
-    }`;
+    const subject = `Project Enquiry — ${values.company.trim() || selectedServiceTitle || BRAND.name
+      }`;
     return `mailto:${BRAND.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(buildPlainSummary())}`;
@@ -212,10 +211,9 @@ export function ContactFormSection({
   };
 
   const inputClass = (hasError?: boolean) =>
-    `w-full rounded-none border bg-[#f4f4ec] px-3.5 py-3 text-sm text-[#090909] placeholder:text-[#66665E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C41E45] ${
-      hasError
-        ? 'border-[#C41E45] focus:border-[#C41E45] bg-white'
-        : 'border-black/15 hover:border-black/30 focus:border-[#090909] focus:bg-white'
+    `w-full rounded-none border bg-[#f4f4ec] px-3.5 py-3 text-sm text-[#090909] placeholder:text-[#66665E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C41E45] ${hasError
+      ? 'border-[#C41E45] focus:border-[#C41E45] bg-white'
+      : 'border-black/15 hover:border-black/30 focus:border-[#090909] focus:bg-white'
     }`;
 
   const filledWhatsAppHref = buildFilledWhatsAppHref();
@@ -238,7 +236,7 @@ export function ContactFormSection({
             </h3>
             <p className="mt-1.5 text-sm text-[#58584F]">
               {baseWhatsAppUrl
-                ? 'Fill this out and send it straight to our WhatsApp or email.'
+                ? 'Fill this out and send it straight to our WhatsApp.'
                 : 'Fill this out and share your project details directly with our team.'}
             </p>
           </div>
