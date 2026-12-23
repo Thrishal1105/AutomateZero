@@ -34,6 +34,7 @@ export interface PortfolioProject {
   servicesDelivered: string[];
   documentedFeatures: string[];
   highlightFeatures?: string[];
+  homeTags?: string[];
   previewVariant?: 'photo-studio' | 'jewellery-concept';
   /**
    * Verified local screenshot path or Cloudinary URL for desktop preview.
@@ -307,6 +308,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Admin Panel',
       'WhatsApp Enquiries',
     ],
+    homeTags: ['Website', 'Admin Panel'],
     documentedFeatures: [
       'Photography portfolio showcasing studio services and curated image galleries',
       'Custom admin panel for managing photos and website content',
@@ -334,6 +336,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Designed an editorial fashion storefront structured around category discovery, dedicated offer and sale sections, interactive product browsing, and a responsive shopping bag experience.',
     servicesDelivered: ['Website & Application Development'],
     highlightFeatures: ['Product Catalogue', 'Shopping Bag', 'Offers'],
+    homeTags: ['E-commerce', 'Website'],
     documentedFeatures: [
       'Organised product catalogue with category browsing and search',
       'Interactive shopping bag experience for browsing and selecting apparel',
