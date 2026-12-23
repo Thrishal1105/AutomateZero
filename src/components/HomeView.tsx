@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_PROJECTS, WHY_AUTOMATEZERO } from '@/data/siteContent';
 import { HeroSection } from './HeroSection';
 import { AboutSection } from './AboutSection';
@@ -27,7 +27,7 @@ const ContactFormSection = dynamic(() =>
 );
 
 export function HomeView() {
-  const [featuredProject, ...secondaryProjects] = PORTFOLIO_PROJECTS;
+  const [featuredProject, secondaryProject] = PORTFOLIO_PROJECTS;
 
   return (
     <div>
@@ -71,8 +71,8 @@ export function HomeView() {
             </p>
           </Reveal>
 
-          <div className="mt-12 sm:mt-14 space-y-8 lg:space-y-10">
-            {/* Featured Dark Full-Width Offset Card */}
+          <div className="mt-12 sm:mt-14 space-y-6 lg:space-y-7">
+            {/* Project 01 — Featured Full-Width Dark Offset Card */}
             {featuredProject && (
               <ScrollCard exitStart={0.76} exitEnd={0.98}>
                 <OffsetCard
@@ -82,12 +82,17 @@ export function HomeView() {
                 >
                   <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#FF957A]/20">
                     <Suspense fallback={null}>
-                      <ProjectPreviewFrame project={featuredProject} compact />
+                      <ProjectPreviewFrame
+                        project={featuredProject}
+                        compact
+                        aspectClassName="aspect-[16/10]"
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                      />
                     </Suspense>
                   </div>
-                  <div className="lg:col-span-5 p-6 sm:p-10 lg:p-11 flex flex-col justify-between gap-7">
+                  <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
                     <div>
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-white/60">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-white/65">
                         <span className="font-mono font-medium text-[#FF957A]">
                           {featuredProject.status}
                         </span>
@@ -95,24 +100,41 @@ export function HomeView() {
                         <span>{featuredProject.category}</span>
                       </div>
 
-                      <h3 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.12] text-white">
+                      <h3 className="mt-3.5 font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold tracking-tight leading-[1.12] text-white">
                         {featuredProject.name}
                       </h3>
 
-                      <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/70">
+                      <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
                         {featuredProject.shortDescription}
                       </p>
 
-                      <p className="mt-4 text-xs leading-relaxed text-[#FF957A]">
-                        {featuredProject.assetNote}
-                      </p>
+                      {featuredProject.highlightFeatures &&
+                        featuredProject.highlightFeatures.length > 0 && (
+                          <p className="mt-4 text-xs sm:text-[13px] font-medium text-[#FF957A]">
+                            {featuredProject.highlightFeatures.join(' · ')}
+                          </p>
+                        )}
                     </div>
 
-                    <div className="pt-5 border-t border-white/12 flex flex-wrap items-center gap-3">
+                    <div className="pt-5 border-t border-white/12 flex flex-wrap items-center gap-2.5">
+                      {featuredProject.liveUrl && (
+                        <Button
+                          href={featuredProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="primary"
+                          size="md"
+                          className="!px-4.5 !text-[13.5px] whitespace-nowrap"
+                        >
+                          <span>View Live Website</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                      )}
                       <Button
                         to={`/work/${featuredProject.slug}`}
-                        variant="primary"
+                        variant="secondary-dark"
                         size="md"
+                        className="!px-4.5 !text-[13.5px] whitespace-nowrap"
                       >
                         <span>View Project Details</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -123,11 +145,11 @@ export function HomeView() {
               </ScrollCard>
             )}
 
-            {/* Editorial Light Card for Secondary Project + Portfolio CTA Card */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-              {secondaryProjects.map((project) => (
+            {/* Second Row — Compact Horizontal Live Project Card (68%) + Portfolio Archive Card (32%) */}
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.125fr)_minmax(0,1fr)] gap-6 items-stretch">
+              {secondaryProject && (
                 <ScrollCard
-                  key={project.slug}
+                  key={secondaryProject.slug}
                   exitStart={0.74}
                   exitEnd={0.96}
                   className="h-full"
@@ -136,75 +158,94 @@ export function HomeView() {
                     as="article"
                     tone="light"
                     className="h-full"
-                    innerClassName="flex flex-col justify-between"
+                    innerClassName="grid grid-cols-1 md:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] items-stretch"
                   >
-                    <div className="border-b border-[#FF957A]/20">
+                    <div className="border-b md:border-b-0 md:border-r border-[#FF957A]/20">
                       <Suspense fallback={null}>
-                        <ProjectPreviewFrame project={project} compact />
+                        <ProjectPreviewFrame
+                          project={secondaryProject}
+                          compact
+                          showFooterCaption={false}
+                          aspectClassName="aspect-[2/1]"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 55vw, 38vw"
+                        />
                       </Suspense>
                     </div>
-                    <div className="p-6 sm:p-9 flex-1 flex flex-col justify-between gap-6">
+                    <div className="p-5 sm:p-6 flex flex-col justify-between gap-4">
                       <div>
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#58584F]">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#58584F]">
                           <span className="font-mono font-medium text-[#C41E45]">
-                            {project.status}
+                            {secondaryProject.status}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>{project.category}</span>
+                          <span>{secondaryProject.category}</span>
                         </div>
 
-                        <h3 className="mt-3.5 font-display text-2xl sm:text-[28px] font-semibold tracking-tight leading-[1.16] text-[#090909]">
-                          {project.name}
+                        <h3 className="mt-2.5 font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight leading-[1.15] text-[#090909]">
+                          {secondaryProject.name}
                         </h3>
 
-                        <p className="mt-3.5 text-[15px] leading-relaxed text-[#58584F]">
-                          {project.shortDescription}
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#58584F]">
+                          {secondaryProject.shortDescription}
                         </p>
 
-                        <p className="mt-4 pt-3.5 border-t border-black/[0.08] text-xs leading-relaxed text-[#58584F]">
-                          <span className="font-mono font-medium text-[#C41E45]">
-                            {project.status}
-                          </span>
-                          {' · '}
-                          {project.assetNote}
-                        </p>
+                        {secondaryProject.highlightFeatures &&
+                          secondaryProject.highlightFeatures.length > 0 && (
+                            <p className="mt-3 text-xs font-medium text-[#C41E45]">
+                              {secondaryProject.highlightFeatures.join(' · ')}
+                            </p>
+                          )}
                       </div>
 
-                      <div className="pt-5 border-t border-black/10 flex items-center">
+                      <div className="pt-4 border-t border-black/10 flex flex-wrap items-center gap-2">
+                        {secondaryProject.liveUrl && (
+                          <Button
+                            href={secondaryProject.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            variant="primary"
+                            size="sm"
+                            className="!px-3.5 !text-xs whitespace-nowrap"
+                          >
+                            <span>View Live Website</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Button>
+                        )}
                         <Button
-                          to={`/work/${project.slug}`}
-                          variant="dark"
-                          size="md"
+                          to={`/work/${secondaryProject.slug}`}
+                          variant="secondary-light"
+                          size="sm"
+                          className="!px-3.5 !text-xs whitespace-nowrap"
                         >
-                          <span>Inspect Concept</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          <span>View Project Details</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Button>
                       </div>
                     </div>
                   </OffsetCard>
                 </ScrollCard>
-              ))}
+              )}
 
-              {/* Explore Full Portfolio Card */}
+              {/* Portfolio Archive Card */}
               <ScrollCard exitStart={0.77} exitEnd={1} className="h-full">
                 <OffsetCard
                   tone="dark"
                   className="h-full"
-                  innerClassName="p-6 sm:p-10 flex flex-col justify-between gap-8"
+                  innerClassName="p-6 sm:p-7 flex flex-col justify-center gap-5"
                 >
                   <div>
                     <span className="font-mono text-xs font-medium text-[#FF957A]">
                       Portfolio Archive
                     </span>
-                    <h3 className="mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.15] text-white">
+                    <h3 className="mt-3 font-display text-2xl sm:text-[1.65rem] font-semibold tracking-tight leading-[1.16] text-white">
                       Explore Every Project, Preview, and Solution Breakdown.
                     </h3>
-                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/68">
-                      Inspect project requirements, layout previews across desktop and mobile screens, and see how AutomateZero approaches practical business websites.
+                    <p className="mt-3 text-sm leading-relaxed text-white/70">
+                      Explore our projects and practical business solutions.
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-white/12 flex flex-wrap items-center gap-3">
+                  <div className="pt-4 border-t border-white/12 flex flex-wrap items-center gap-3">
                     <Button to="/work" variant="primary" size="md">
                       <span>View All Projects</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

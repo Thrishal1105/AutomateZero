@@ -27,7 +27,7 @@ export function WorkArchiveView() {
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((p) => p.status === filter);
 
-  const filterOptions: FilterValue[] = ['All', 'Client Project', 'Concept'];
+  const filterOptions: FilterValue[] = ['All', 'Live Project', 'Concept'];
 
   return (
     <div>

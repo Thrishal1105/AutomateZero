@@ -9,19 +9,28 @@ interface ProjectPreviewFrameProps {
   project: PortfolioProject;
   interactive?: boolean;
   compact?: boolean;
+  showFooterCaption?: boolean;
+  aspectClassName?: string;
+  sizes?: string;
 }
 
 export function ProjectPreviewFrame({
   project,
   interactive = true,
   compact = false,
+  showFooterCaption = true,
+  aspectClassName = 'aspect-[16/10]',
+  sizes = '(max-width: 1024px) 100vw, 58vw',
 }: ProjectPreviewFrameProps) {
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [studioTab, setStudioTab] = useState<'Weddings' | 'Portraits' | 'Events'>('Weddings');
   const [jewelleryTab, setJewelleryTab] = useState<'Necklaces' | 'Bridal' | 'Earrings'>('Necklaces');
   const [imgFailed, setImgFailed] = useState(false);
+  const [mobileImgFailed, setMobileImgFailed] = useState(false);
 
-  const showRealScreenshot = Boolean(project.screenshotSrc) && !imgFailed;
+  const showRealDesktop = Boolean(project.screenshotSrc) && !imgFailed;
+  const hasRealMobile = Boolean(project.mobileScreenshotSrc) && !mobileImgFailed;
+  const showToggle = interactive && (!showRealDesktop || hasRealMobile);
 
   return (
     <div className="flex h-full flex-col overflow-hidden bg-[#141414] text-white">
@@ -33,14 +42,14 @@ export function ProjectPreviewFrame({
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           </div>
-          <span className="truncate font-mono text-[11px] text-white/70">
-            {showRealScreenshot
-              ? project.name
+          <span className="truncate font-mono text-[11px] text-white/75">
+            {showRealDesktop
+              ? `Website Preview · ${project.status}`
               : `Interactive Preview · ${project.status}`}
           </span>
         </div>
 
-        {interactive && !showRealScreenshot && (
+        {showToggle && (
           <div
             className="inline-flex items-center rounded-full border border-white/12 bg-[#141414] p-0.5 shrink-0"
             role="group"
@@ -80,22 +89,42 @@ export function ProjectPreviewFrame({
 
       {/* Preview stage */}
       <div
-        className={`relative flex flex-1 items-center justify-center bg-[#111111] p-4 sm:p-6 ${
-          compact ? 'min-h-[250px]' : 'min-h-[340px]'
+        className={`relative flex flex-1 items-center justify-center bg-[#111111] ${
+          compact ? 'p-3 sm:p-4' : 'p-4 sm:p-6 min-h-[340px]'
         }`}
       >
-        {showRealScreenshot && project.screenshotSrc ? (
-          <CloudinaryImage
-            src={project.screenshotSrc}
-            alt={`${project.name} website screenshot`}
-            width={1200}
-            height={750}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full max-h-[420px] rounded-xl object-cover border border-white/10"
-          />
+        {showRealDesktop && project.screenshotSrc ? (
+          <div
+            className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#090909] ${aspectClassName}`}
+          >
+            {viewport === 'mobile' && hasRealMobile && project.mobileScreenshotSrc ? (
+              <div className="flex h-full w-full items-center justify-center bg-[#090909] p-2 sm:p-3">
+                <div className="relative h-full aspect-[9/16] max-w-full overflow-hidden rounded-xl border border-white/20 bg-[#0d0d0d] shadow-2xl">
+                  <CloudinaryImage
+                    src={project.mobileScreenshotSrc}
+                    alt={`${project.name} mobile website preview`}
+                    fill
+                    sizes="(max-width: 768px) 60vw, 240px"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={() => setMobileImgFailed(true)}
+                    className="object-contain object-top"
+                  />
+                </div>
+              </div>
+            ) : (
+              <CloudinaryImage
+                src={project.screenshotSrc}
+                alt={`${project.name} desktop website preview`}
+                fill
+                sizes={sizes}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={() => setImgFailed(true)}
+                className="object-cover object-top"
+              />
+            )}
+          </div>
         ) : (
           <div
             className={`w-full transition-[max-width] duration-200 rounded-xl border border-white/10 bg-[#090909] overflow-hidden shadow-xl ${
@@ -267,11 +296,13 @@ export function ProjectPreviewFrame({
       </div>
 
       {/* Caption strip */}
-      <div className="border-t border-white/[0.08] bg-[#0d0d0d] px-4 py-2 font-mono text-[10px] text-white/65">
-        {showRealScreenshot
-          ? `${project.name} · Captured interface preview`
-          : `Concept layout preview (${project.status}) — ready for live screenshots`}
-      </div>
+      {showFooterCaption && (
+        <div className="border-t border-white/[0.08] bg-[#0d0d0d] px-4 py-2 font-mono text-[10px] text-white/65">
+          {showRealDesktop
+            ? `Live website preview · ${viewport === 'desktop' ? 'Desktop' : 'Mobile'}`
+            : `Concept layout preview (${project.status}) — ready for live screenshots`}
+        </div>
+      )}
     </div>
   );
 }

@@ -81,7 +81,8 @@ Official website for **AutomateZero** (`automatezero-web`) — *"Your Digital Gr
 - **`/`** (`src/app/page.tsx`) — Statically pre-rendered Home page.
 - **`/work`** (`src/app/work/page.tsx`) — Statically pre-rendered Portfolio archive with client-side category filters.
 - **`/work/[slug]`** (`src/app/work/[slug]/page.tsx`) — Statically generated via `generateStaticParams` (`dynamicParams = false`) for:
-  - `/work/sri-laxmi-photo-studio`
+  - `/work/chithrika-digital-studio`
+  - `/work/vastraa`
   - `/work/jewellery-website-concept`
 - **`/services`**, **`/about`**, **`/contact`** — Configured as permanent (`308`) redirects in `next.config.ts` to `/#services`, `/#about`, and `/#contact`.
 - **`/sitemap.xml`** & **`/robots.txt`** — Generated natively by `src/app/sitemap.ts` and `src/app/robots.ts`.
@@ -141,7 +142,7 @@ npm run start
    - `NEXT_PUBLIC_ENQUIRY_ENDPOINT` *(optional)*
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` *(optional)*
 4. Verify after deploy:
-   - `/`, `/work`, `/work/sri-laxmi-photo-studio`, `/work/jewellery-website-concept`
+   - `/`, `/work`, `/work/chithrika-digital-studio`, `/work/vastraa`, `/work/jewellery-website-concept`
    - `/services`, `/about`, `/contact` redirects (`308`)
    - `/favicon.ico`, `/sitemap.xml`, and `/robots.txt`
    - An unknown route (e.g. `/does-not-exist`) returning HTTP `404` with `noindex`

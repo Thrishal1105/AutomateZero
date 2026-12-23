@@ -20,7 +20,7 @@ export interface ServiceCategory {
   ctaLabel: string;
 }
 
-export type ProjectStatus = 'Client Project' | 'Concept' | 'Demo';
+export type ProjectStatus = 'Live Project' | 'Client Project' | 'Concept' | 'Demo';
 
 export interface PortfolioProject {
   slug: string;
@@ -33,12 +33,17 @@ export interface PortfolioProject {
   solution: string;
   servicesDelivered: string[];
   documentedFeatures: string[];
-  previewVariant: 'photo-studio' | 'jewellery-concept';
+  highlightFeatures?: string[];
+  previewVariant?: 'photo-studio' | 'jewellery-concept';
   /**
-   * Drop in a verified local screenshot path (e.g. "/assets/projects/studio.png")
-   * when available. Until provided, a clearly labeled interactive preview frame is shown.
+   * Verified local screenshot path or Cloudinary URL for desktop preview.
+   * When null, an interactive fallback preview frame is rendered.
    */
   screenshotSrc: string | null;
+  /**
+   * Optional verified local screenshot path or Cloudinary URL for mobile preview toggle.
+   */
+  mobileScreenshotSrc?: string | null;
   /**
    * Add a verified live URL when published. Never fabricate unverified links.
    */
@@ -281,30 +286,65 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    slug: 'sri-laxmi-photo-studio',
-    name: 'Sri Laxmi Photo Studio',
+    slug: 'chithrika-digital-studio',
+    name: 'Chithrika Digital Studio',
     category: 'Photography & Visual Services',
-    status: 'Client Project',
+    status: 'Live Project',
     shortDescription:
-      'A digital presence designed to showcase photography services, display creative work, and make customer enquiries easier.',
+      'A dynamic photography website showcasing studio services, galleries and customer enquiries, with a custom admin panel for managing photos and content.',
     overview:
-      'A dedicated business website focused on presenting photography offerings clearly, highlighting creative work in an organized layout, and giving prospective customers a direct route to reach out.',
+      'A dynamic photography website built for Chithrika Digital Studio to showcase studio services, curated photography galleries, session booking, and direct customer enquiries, supported by a custom admin panel for managing photos and website content.',
     requirement:
-      'Provide a clean, accessible online showcase where visitors can understand available photography services, view creative work, and enquire without friction.',
+      'Create a polished digital showcase where prospective clients can browse photography services, explore portfolio frames, book sessions, and enquire directly, while enabling the studio to manage photos and site content easily.',
     solution:
-      'Structured the experience around visual clarity, straightforward service presentation, mobile-friendly browsing, and prominent enquiry paths tailored to photography bookings.',
-    servicesDelivered: ['Website & Application Development'],
-    documentedFeatures: [
-      'Business website structure focused on photography services',
-      'Organized creative work showcase layout',
-      'Clear customer enquiry pathways',
-      'Responsive layout across mobile and desktop screens',
+      'Built an editorial responsive website with dedicated service, gallery, booking, and contact flows alongside WhatsApp enquiry access and a custom admin panel tailored to ongoing photo and content updates.',
+    servicesDelivered: [
+      'Website & Application Development',
+      'Business Management Solutions',
     ],
-    previewVariant: 'photo-studio',
-    screenshotSrc: CLOUDINARY_MEDIA.projects.photoStudio,
-    liveUrl: null,
+    highlightFeatures: [
+      'Photography Portfolio',
+      'Admin Panel',
+      'WhatsApp Enquiries',
+    ],
+    documentedFeatures: [
+      'Photography portfolio showcasing studio services and curated image galleries',
+      'Custom admin panel for managing photos and website content',
+      'Session booking and direct WhatsApp enquiry workflows',
+      'Responsive editorial layout across desktop and mobile devices',
+    ],
+    screenshotSrc: '/assets/projects/chithrika-desktop.webp',
+    mobileScreenshotSrc: '/assets/projects/chithrika-mobile.webp',
+    liveUrl: 'https://chithrika-digital-studio.pattisrinivas132.workers.dev/',
     assetNote:
-      'Interactive concept layout preview shown. Verified project screenshots and live link can be added directly to the project record when ready.',
+      'Live website preview captured from the deployed Chithrika Digital Studio production build.',
+  },
+  {
+    slug: 'vastraa',
+    name: 'Vastraa',
+    category: 'Fashion E-commerce',
+    status: 'Live Project',
+    shortDescription:
+      'A modern clothing storefront with organised product collections, interactive browsing and shopping features.',
+    overview:
+      'A modern clothing storefront designed for Vastraa, presenting organised apparel collections, curated offers and sale highlights, interactive product browsing, search, and shopping bag features.',
+    requirement:
+      'Build an inviting online clothing storefront where customers can browse collections by category, explore latest offers and discounts, search products, and add items to a shopping bag smoothly across desktop and mobile.',
+    solution:
+      'Designed an editorial fashion storefront structured around category discovery, dedicated offer and sale sections, interactive product browsing, and a responsive shopping bag experience.',
+    servicesDelivered: ['Website & Application Development'],
+    highlightFeatures: ['Product Catalogue', 'Shopping Bag', 'Offers'],
+    documentedFeatures: [
+      'Organised product catalogue with category browsing and search',
+      'Interactive shopping bag experience for browsing and selecting apparel',
+      'Dedicated Latest Offers, Sale, and discount sections',
+      'Responsive storefront layout across desktop and mobile screens',
+    ],
+    screenshotSrc: '/assets/projects/vastraa-desktop.webp',
+    mobileScreenshotSrc: '/assets/projects/vastraa-mobile.webp',
+    liveUrl: 'https://vastraain.vercel.app/',
+    assetNote:
+      'Live storefront preview captured from the deployed Vastraa website.',
   },
   {
     slug: 'jewellery-website-concept',
