@@ -24,7 +24,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export function Header() {
-  const { pathname, navigate } = useUIState();
+  const { pathname, navigate, isLogoHandoffActive } = useUIState();
   const reduced = useReducedMotion();
   const [drawerState, setDrawerState] = useState<{ open: boolean; pathname: string }>({
     open: false,
@@ -126,12 +126,23 @@ export function Header() {
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
                 aria-label="AutomateZero Home"
+                data-az-navbar-logo="true"
                 className={`inline-flex items-center shrink-0 transition-all duration-200 max-w-[185px] sm:max-w-none ${open
                   ? 'rounded-md'
                   : 'rounded-full bg-[#0d0d0f]/96 border border-white/[0.14] px-4 lg:px-5 h-11 md:h-[48px] lg:h-[52px] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.68)] hover:border-white/25'
                   }`}
               >
-                <BrandLogo variant="horizontal" size="sm" tone="on-dark" priority />
+                <BrandLogo
+                  variant="horizontal"
+                  size="sm"
+                  tone="on-dark"
+                  priority
+                  className={
+                    isLogoHandoffActive
+                      ? 'opacity-0'
+                      : 'opacity-100 transition-opacity duration-150'
+                  }
+                />
               </Link>
             </div>
 

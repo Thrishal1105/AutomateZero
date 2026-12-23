@@ -24,6 +24,8 @@ interface UIStateContextValue {
   setPreselectedService: (service: ServiceId | '') => void;
   selectedServiceTab: ServiceId;
   setSelectedServiceTab: (service: ServiceId) => void;
+  isLogoHandoffActive: boolean;
+  setIsLogoHandoffActive: (active: boolean) => void;
   navigate: (path: string, options?: NavigateOptions) => void;
 }
 
@@ -47,6 +49,7 @@ export function UIStateProvider({ children }: { children: React.ReactNode }) {
 
   const [preselectedService, setPreselectedService] = useState<ServiceId | ''>('');
   const [selectedServiceTab, setSelectedServiceTab] = useState<ServiceId>('web-development');
+  const [isLogoHandoffActive, setIsLogoHandoffActive] = useState(false);
   const pendingHashRef = useRef<string | null>(null);
 
   const scrollToTarget = useCallback((hash?: string) => {
@@ -125,9 +128,11 @@ export function UIStateProvider({ children }: { children: React.ReactNode }) {
       setPreselectedService,
       selectedServiceTab,
       setSelectedServiceTab,
+      isLogoHandoffActive,
+      setIsLogoHandoffActive,
       navigate,
     }),
-    [pathname, preselectedService, selectedServiceTab, navigate]
+    [pathname, preselectedService, selectedServiceTab, isLogoHandoffActive, navigate]
   );
 
   return <UIStateContext.Provider value={value}>{children}</UIStateContext.Provider>;

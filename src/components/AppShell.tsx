@@ -6,6 +6,7 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import { UIStateProvider } from '@/context/UIStateContext';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { OpeningSplash } from './OpeningSplash';
 
 const WhatsAppWidget = dynamic(
   () => import('./WhatsAppWidget').then((m) => m.WhatsAppWidget),
@@ -26,6 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </a>
 
             <Header />
+            <OpeningSplash />
 
             <main id="main-content" className="flex-1">
               {children}

@@ -390,3 +390,18 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pre-hydration splash shield: covers first paint before React hydrates when
+   eligible, while keeping homepage layout and navbar logo measurable beneath. */
+html[data-az-splash='pending']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background-color: #090909;
+  pointer-events: auto;
+}
+
+html[data-az-splash='pending'] [data-az-navbar-logo='true'] > span {
+  opacity: 0;
+}

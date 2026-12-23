@@ -123,12 +123,21 @@ export default function RootLayout({
     ],
   };
 
+  const splashBootstrapScript = `(function(){try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.sessionStorage.getItem('az_opening_seen')==='1')return;var d=document.documentElement;d.setAttribute('data-az-splash','pending');window.__azSplashFailsafe=window.setTimeout(function(){d.removeAttribute('data-az-splash');},3000);}catch(e){}})();`;
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${bricolage.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: splashBootstrapScript,
+          }}
+        />
+      </head>
       <body
         suppressHydrationWarning
         className="bg-[#f4f4ec] text-[#090909] antialiased selection:bg-[#FF957A] selection:text-[#090909]"
