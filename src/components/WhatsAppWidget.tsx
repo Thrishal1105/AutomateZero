@@ -3,11 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
-import {
-  BRAND,
-  getOptionalWhatsAppUrl,
-  getWhatsAppWebUrl,
-} from '@/data/siteContent';
+import { BRAND, getOptionalWhatsAppUrl } from '@/data/siteContent';
 
 interface QuickTopic {
   id: string;
@@ -16,32 +12,48 @@ interface QuickTopic {
 }
 
 const DEFAULT_MESSAGE =
-  'Hello AutomateZero, I would like to discuss a website, business solution, digital marketing, or automation project.';
+  "Hi AutomateZero! I'm interested in discussing a project for my business.";
 
 const QUICK_TOPICS: QuickTopic[] = [
   {
-    id: 'web',
-    label: 'Websites & Apps',
-    message:
-      'Hello AutomateZero, I would like to discuss a Website & Application Development project for my business.',
+    id: 'website-development',
+    label: 'Website Development',
+    message: "Hi AutomateZero! I'm interested in a website for my business.",
   },
   {
-    id: 'business',
+    id: 'website-redesign',
+    label: 'Website Redesign',
+    message:
+      "Hi AutomateZero! I'm interested in redesigning my existing website.",
+  },
+  {
+    id: 'ecommerce',
+    label: 'E-commerce',
+    message:
+      "Hi AutomateZero! I'm interested in an e-commerce website for my business.",
+  },
+  {
+    id: 'digital-marketing',
+    label: 'Digital Marketing & SEO',
+    message:
+      "Hi AutomateZero! I'm interested in digital marketing and SEO for my business.",
+  },
+  {
+    id: 'business-solutions',
     label: 'Business Solutions',
     message:
-      'Hello AutomateZero, I would like to discuss Business Management Solutions (CRM, dashboards, or custom tools).',
+      "Hi AutomateZero! I'm interested in business solutions and management tools.",
   },
   {
-    id: 'marketing',
-    label: 'Marketing & SEO',
-    message:
-      'Hello AutomateZero, I would like to discuss Digital Marketing & SEO to improve our online visibility.',
-  },
-  {
-    id: 'automation',
+    id: 'ai-automation',
     label: 'AI & Automation',
     message:
-      'Hello AutomateZero, I would like to discuss AI Content & Business Workflow Automation.',
+      "Hi AutomateZero! I'm interested in AI and workflow automation for my business.",
+  },
+  {
+    id: 'other',
+    label: 'Other',
+    message: "Hi AutomateZero! I'd like to discuss a project for my business.",
   },
 ];
 
@@ -117,14 +129,13 @@ export function WhatsAppWidget() {
 
   const trimmedMessage = message.trim() || DEFAULT_MESSAGE;
   const waMeUrl = getOptionalWhatsAppUrl(trimmedMessage);
-  const waWebUrl = getWhatsAppWebUrl(trimmedMessage);
 
   return (
     <div
       ref={widgetRef}
       className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end transform-gpu"
     >
-      {/* Compact Quick-Chat Popup Card */}
+      {/* Quick-Chat Popup Card */}
       <AnimatePresence>
         {open && (
           <m.div
@@ -132,33 +143,22 @@ export function WhatsAppWidget() {
             role="dialog"
             aria-label="Chat with AutomateZero on WhatsApp"
             initial={
-              reduced
-                ? { opacity: 1 }
-                : { opacity: 0, y: 12, scale: 0.96 }
+              reduced ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.96 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              reduced
-                ? { opacity: 0 }
-                : { opacity: 0, y: 8, scale: 0.96 }
-            }
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-2.5 w-[calc(100vw-2rem)] max-w-[296px] sm:max-w-[308px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0e0e10]/96 backdrop-blur-xl text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] origin-bottom-right"
+            className="mb-2.5 w-[calc(100vw-2rem)] max-w-[312px] sm:max-w-[324px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0e0e10]/96 backdrop-blur-xl text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] origin-bottom-right"
           >
             {/* Card Header */}
-            <div className="flex items-center justify-between gap-2.5 border-b border-white/[0.08] px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-2.5 border-b border-white/[0.08] px-4 py-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_12px_-3px_rgba(37,211,102,0.5)]">
                   <WhatsAppIcon className="h-4 w-4" />
                 </span>
-                <div className="min-w-0">
-                  <p className="font-display text-[13.5px] font-bold tracking-tight text-white leading-tight truncate">
-                    {BRAND.name}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[10.5px] text-white/70 truncate">
-                    {BRAND.whatsapp.display} · WhatsApp
-                  </p>
-                </div>
+                <p className="font-display text-sm font-bold tracking-tight text-white leading-tight truncate">
+                  {BRAND.name}
+                </p>
               </div>
 
               <button
@@ -172,15 +172,20 @@ export function WhatsAppWidget() {
             </div>
 
             {/* Card Body */}
-            <div className="p-3.5 space-y-2.5">
-              <p className="text-xs leading-snug text-white/75">
-                Send a quick message on WhatsApp to discuss your website, marketing, or automation goals.
-              </p>
+            <div className="p-4 space-y-3">
+              <div>
+                <p className="font-display text-[15px] font-semibold leading-snug text-white">
+                  Hi! How can we help you?
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-white/70">
+                  Choose a service to start a conversation.
+                </p>
+              </div>
 
-              {/* Quick Topic Chips */}
+              {/* Quick Service Options */}
               <div
                 role="group"
-                aria-label="Select a topic to auto-fill your WhatsApp message"
+                aria-label="Choose a service to pre-fill your WhatsApp message"
                 className="flex flex-wrap gap-1.5"
               >
                 {QUICK_TOPICS.map((topic) => {
@@ -191,10 +196,10 @@ export function WhatsAppWidget() {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => handleTopicSelect(topic)}
-                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-all duration-150 cursor-pointer ${
+                      className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-all duration-150 cursor-pointer ${
                         isSelected
-                          ? 'border-[#25D366]/75 bg-[#25D366]/14 text-white'
-                          : 'border-white/[0.14] bg-white/[0.03] text-white/85 hover:border-white/30 hover:bg-white/[0.07]'
+                          ? 'border-[#25D366]/80 bg-[#25D366]/18 text-white'
+                          : 'border-white/[0.14] bg-white/[0.04] text-white/85 hover:border-white/30 hover:bg-white/[0.08]'
                       }`}
                     >
                       {topic.label}
@@ -203,7 +208,7 @@ export function WhatsAppWidget() {
                 })}
               </div>
 
-              {/* Editable Auto-Generated Message Preview */}
+              {/* Editable Pre-filled Message */}
               <div>
                 <label htmlFor="whatsapp-widget-message" className="sr-only">
                   WhatsApp message
@@ -214,32 +219,21 @@ export function WhatsAppWidget() {
                   rows={2}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.12] bg-[#070708] px-3 py-2 text-xs leading-snug text-white placeholder:text-white/60 focus:border-[#25D366]/60 resize-none"
+                  className="w-full rounded-lg border border-white/[0.12] bg-[#070708] px-3 py-2 text-xs leading-relaxed text-white placeholder:text-white/60 focus:border-[#25D366]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] resize-none"
                 />
               </div>
 
-              {/* Primary WhatsApp CTA */}
-              <div className="space-y-1.5 pt-0.5">
-                <a
-                  href={waMeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#22c55e] active:scale-[0.99] px-4 py-2.5 text-xs font-semibold text-[#06180d] shadow-[0_10px_22px_-8px_rgba(37,211,102,0.5)] transition-all duration-150"
-                >
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>Chat on WhatsApp</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={waWebUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center text-[11px] font-medium text-white/70 hover:text-white transition-colors"
-                >
-                  Open directly in WhatsApp Web →
-                </a>
-              </div>
+              {/* Single Full-Width Green Button */}
+              <a
+                href={waMeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#22c55e] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-[#06180d] shadow-[0_10px_22px_-8px_rgba(37,211,102,0.5)] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Continue on WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </m.div>
         )}
