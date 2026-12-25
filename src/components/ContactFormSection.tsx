@@ -21,8 +21,14 @@ import {
   SectionBadge,
 } from './ui/ScrollMotion';
 
+import {
+  detectProviderTypo,
+  isKnownValidProviderDomain,
+  normalizeAndValidateEmailSyntax,
+} from '@/lib/emailValidation';
+
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_DOMAIN_VALIDATION_ENDPOINT = '/api/validate-email-domain';
 
 const SERVICE_OPTIONS = [
   'Website Development',
@@ -41,17 +47,6 @@ const PRESELECT_SERVICE_MAP: Record<ServiceId, (typeof SERVICE_OPTIONS)[number]>
   'ai-automation': 'AI & Automation',
 };
 
-const DOMAIN_TYPO_SUGGESTIONS: Record<string, string> = {
-  'gmial.com': 'gmail.com',
-  'gmal.com': 'gmail.com',
-  'gmai.com': 'gmail.com',
-  'gmail.co': 'gmail.com',
-  'yaho.com': 'yahoo.com',
-  'yahoo.co': 'yahoo.com',
-  'hotmial.com': 'hotmail.com',
-  'outlok.com': 'outlook.com',
-};
-
 interface FormValues {
   name: string;
   email: string;
@@ -61,7 +56,7 @@ interface FormValues {
 }
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
-type SubmitState = 'idle' | 'submitting' | 'submitted' | 'error';
+type SubmitState = 'idle' | 'checking' | 'submitting' | 'submitted' | 'error';
 
 interface ContactFormSectionProps {
   id?: string;
@@ -76,13 +71,10 @@ interface ContactFormSectionProps {
 }
 
 function getEmailTypoSuggestion(email: string): string | null {
-  const trimmed = email.trim();
-  const atIndex = trimmed.lastIndexOf('@');
-  if (atIndex === -1) return null;
-  const local = trimmed.slice(0, atIndex);
-  const domain = trimmed.slice(atIndex + 1).toLowerCase();
-  const suggested = DOMAIN_TYPO_SUGGESTIONS[domain];
-  return suggested ? `${local}@${suggested}` : null;
+  const syntax = normalizeAndValidateEmailSyntax(email);
+  if (!syntax.ok) return null;
+  const typo = detectProviderTypo(syntax.domain);
+  return typo ? `${syntax.local}@${typo.suggestedDomain}` : null;
 }
 
 export function ContactFormSection({
@@ -137,18 +129,18 @@ export function ContactFormSection({
     return () => window.cancelAnimationFrame(rafId);
   }, [preselectedService, setPreselectedService]);
 
-  const emailTypoSuggestion =
-    !errors.email && values.email.trim() ? getEmailTypoSuggestion(values.email) : null;
+  const emailTypoSuggestion = getEmailTypoSuggestion(values.email);
 
   const validate = (draft: FormValues): FormErrors => {
     const next: FormErrors = {};
     if (!draft.name.trim()) {
       next.name = 'Please enter your name.';
     }
-    if (!draft.email.trim()) {
-      next.email = 'Please enter your email address.';
-    } else if (!EMAIL_PATTERN.test(draft.email.trim())) {
-      next.email = 'Please enter a valid email address.';
+    const syntax = normalizeAndValidateEmailSyntax(draft.email);
+    if (!syntax.ok) {
+      next.email = syntax.error;
+    } else if (detectProviderTypo(syntax.domain)) {
+      next.email = 'Please check for a typo in your email domain.';
     }
     if (!draft.company.trim()) {
       next.company = 'Please enter your company or business name.';
@@ -193,6 +185,78 @@ export function ContactFormSection({
       return;
     }
 
+    const syntax = normalizeAndValidateEmailSyntax(values.email);
+    if (!syntax.ok) {
+      setErrors((prev) => ({ ...prev, email: syntax.error }));
+      emailRef.current?.focus();
+      return;
+    }
+
+    const normalizedEmail = syntax.normalizedEmail;
+    if (normalizedEmail !== values.email) {
+      setValues((prev) => ({ ...prev, email: normalizedEmail }));
+    }
+
+    submittingRef.current = true;
+    setSubmitErrorMsg('');
+
+    let shouldBlockSubmit = false;
+    // Skip external DNS for known correct provider domains (e.g. gmail.com, outlook.com).
+    if (!isKnownValidProviderDomain(syntax.domain)) {
+      setSubmitState('checking');
+      try {
+        // Server-side DNS check receives ONLY the normalized domain (never the full email address).
+        const dnsResponse = await fetch(EMAIL_DOMAIN_VALIDATION_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ domain: syntax.domain }),
+        });
+
+        let dnsData: {
+          status?: 'valid' | 'invalid' | 'temp_error';
+          message?: string;
+        } | null = null;
+        try {
+          dnsData = (await dnsResponse.json()) as {
+            status?: 'valid' | 'invalid' | 'temp_error';
+            message?: string;
+          };
+        } catch {
+          dnsData = null;
+        }
+
+        // Reject ONLY confirmed nonexistent or non-mail-capable domains.
+        // Temporary DNS errors (503, 429, timeouts, network/unexpected responses) fail open
+        // so legitimate enquiries are never blocked when DNS is unavailable.
+        if (dnsResponse.ok && dnsData?.status === 'invalid') {
+          shouldBlockSubmit = true;
+          setSubmitState('idle');
+          setErrors((prev) => ({
+            ...prev,
+            email:
+              dnsData?.message ||
+              'This email domain does not appear to accept email. Please double-check your address.',
+          }));
+          emailRef.current?.focus();
+        }
+      } catch {
+        // Network/timeout failure calling DNS check endpoint: fail open and continue submission.
+      } finally {
+        if (shouldBlockSubmit || !accessKey) {
+          submittingRef.current = false;
+        }
+      }
+    } else if (!accessKey) {
+      submittingRef.current = false;
+    }
+
+    if (shouldBlockSubmit) {
+      return;
+    }
+
     if (!accessKey) {
       setSubmitState('error');
       setSubmitErrorMsg(
@@ -201,9 +265,7 @@ export function ContactFormSection({
       return;
     }
 
-    submittingRef.current = true;
     setSubmitState('submitting');
-    setSubmitErrorMsg('');
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -215,13 +277,13 @@ export function ContactFormSection({
         body: JSON.stringify({
           access_key: accessKey,
           name: values.name.trim(),
-          email: values.email.trim(),
+          email: normalizedEmail,
           company: values.company.trim(),
           service: values.service,
           message: values.message.trim(),
           subject: 'New AutomateZero Enquiry',
           from_name: 'AutomateZero Website',
-          replyto: values.email.trim(),
+          replyto: normalizedEmail,
           botcheck,
         }),
       });
@@ -360,11 +422,12 @@ export function ContactFormSection({
                 placeholder="you@company.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={
-                  errors.email
-                    ? `${id}-email-error`
-                    : emailTypoSuggestion
-                      ? `${id}-email-typo`
-                      : undefined
+                  [
+                    errors.email ? `${id}-email-error` : '',
+                    emailTypoSuggestion ? `${id}-email-typo` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ') || undefined
                 }
                 className={inputClass(Boolean(errors.email))}
               />
@@ -536,7 +599,7 @@ export function ContactFormSection({
           {/* Full-Width Sharp Black Submit Button with smooth 300ms brand gradient hover */}
           <button
             type="submit"
-            disabled={submitState === 'submitting'}
+            disabled={submitState === 'checking' || submitState === 'submitting'}
             className="group relative w-full overflow-hidden bg-[#090909] active:scale-[0.995] text-white hover:text-[#090909] disabled:hover:text-white text-sm font-semibold py-3.5 sm:py-4 px-6 transition-colors duration-300 ease-in-out flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C41E45]"
           >
             <span
@@ -544,7 +607,11 @@ export function ContactFormSection({
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FF9B7D] to-[#FF879B] opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100 group-disabled:opacity-0"
             />
             <span className="relative z-10">
-              {submitState === 'submitting' ? 'Sending...' : 'Send Message'}
+              {submitState === 'checking'
+                ? 'Checking email...'
+                : submitState === 'submitting'
+                  ? 'Sending...'
+                  : 'Send Message'}
             </span>
             <Send className="relative z-10 h-4 w-4" aria-hidden="true" />
           </button>
