@@ -479,20 +479,24 @@ export function ContactFormSection({
               </div>
             )}
 
-            {/* Full-Width Sharp Black CTA Button matching reference image */}
+            {/* Full-Width Sharp Black CTA Button with smooth brand gradient hover */}
             <button
               type="submit"
               disabled={submitState === 'submitting'}
-              className="w-full bg-[#090909] hover:bg-[#1c1c1f] active:scale-[0.995] text-white text-sm font-semibold py-3.5 sm:py-4 px-6 transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+              className="group relative w-full overflow-hidden bg-[#090909] active:scale-[0.995] text-white hover:text-[#090909] disabled:hover:text-white text-sm font-semibold py-3.5 sm:py-4 px-6 transition-colors duration-300 ease-in-out flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
             >
-              <span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FF9B7D] to-[#FF879B] opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100 group-disabled:opacity-0"
+              />
+              <span className="relative z-10">
                 {submitState === 'submitting'
                   ? 'Sending message...'
                   : baseWhatsAppUrl
                     ? 'Send message on WhatsApp'
                     : 'Send message'}
               </span>
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send className="relative z-10 h-4 w-4" aria-hidden="true" />
             </button>
           </form>
         )}

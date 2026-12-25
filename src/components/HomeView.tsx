@@ -20,6 +20,9 @@ const CapabilityMarquee = dynamic(() =>
 const ServicesSection = dynamic(() =>
   import('./ServicesSection').then((mod) => mod.ServicesSection)
 );
+const FaqSection = dynamic(() =>
+  import('./FaqSection').then((mod) => mod.FaqSection)
+);
 const ContactFormSection = dynamic(() =>
   import('./ContactFormSection').then((mod) => mod.ContactFormSection)
 );
@@ -192,6 +195,11 @@ export function HomeView() {
       {/* About AutomateZero Section directly after Why AutomateZero */}
       <Suspense fallback={null}>
         <AboutSection />
+      </Suspense>
+
+      {/* FAQ Section directly before Contact */}
+      <Suspense fallback={null}>
+        <FaqSection />
       </Suspense>
 
       {/* Contact Form Section directly above Footer */}

@@ -35,6 +35,13 @@ export interface PortfolioProject {
   documentedFeatures: string[];
   highlightFeatures?: string[];
   homeTags?: string[];
+  introCopy?: string;
+  desktopFullSrc?: string | null;
+  desktopFullSize?: { width: number; height: number };
+  mobileFullSrc?: string | null;
+  mobileFullSize?: { width: number; height: number };
+  creativeChallenges?: { title: string; description: string }[];
+  outcome?: string;
   previewVariant?: 'photo-studio' | 'jewellery-concept';
   /**
    * Verified local screenshot path or Cloudinary URL for desktop preview.
@@ -55,6 +62,12 @@ export interface PortfolioProject {
 export interface WhyItem {
   title: string;
   description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface RouteSeo {
@@ -79,7 +92,7 @@ export const BRAND = {
     'We help businesses grow through website development, digital marketing, business solutions, and automation.',
   copyright: '© 2026 AutomateZero. All Rights Reserved.',
   email: 'automatezero11@gmail.com',
-  location: 'Wanaparthy, Telangana, India',
+  location: 'Hyderabad',
   whatsapp: {
     display: '+91 93475 21582',
     digits: '919347521582',
@@ -293,12 +306,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Live Project',
     shortDescription:
       'A dynamic photography website showcasing studio services, galleries and customer enquiries, with a custom admin panel for managing photos and content.',
+    introCopy:
+      'A digital home for photography services, curated galleries, session bookings and direct enquiries, paired with a custom admin panel for managing site content.',
     overview:
-      'A dynamic photography website built for Chithrika Digital Studio to showcase studio services, curated photography galleries, session booking, and direct customer enquiries, supported by a custom admin panel for managing photos and website content.',
+      'Chithrika Digital Studio needed a clear, photography-led website to present its services and curated galleries online while making session booking and direct enquiries straightforward. Alongside the public showcase, we built a custom admin panel so the studio can update galleries and website content directly without manual edits.',
     requirement:
       'Create a polished digital showcase where prospective clients can browse photography services, explore portfolio frames, book sessions, and enquire directly, while enabling the studio to manage photos and site content easily.',
     solution:
       'Built an editorial responsive website with dedicated service, gallery, booking, and contact flows alongside WhatsApp enquiry access and a custom admin panel tailored to ongoing photo and content updates.',
+    creativeChallenges: [
+      {
+        title: 'Visual storytelling',
+        description:
+          'Design a calm, photography-led layout that lets wedding stories, portraits and curated galleries take center stage without distracting visitors.',
+      },
+      {
+        title: 'Easy content management',
+        description:
+          'Provide a custom admin panel so the studio can upload, organize and update gallery photos and page content without editing code.',
+      },
+      {
+        title: 'From browsing to enquiry',
+        description:
+          'Keep session booking and direct WhatsApp enquiry paths clear and easy to reach across both desktop and mobile screens.',
+      },
+    ],
+    outcome:
+      'A live, responsive photography website combining curated galleries, service pages, session booking, direct WhatsApp enquiries and a custom admin panel for ongoing gallery and content management.',
     servicesDelivered: [
       'Website & Application Development',
       'Business Management Solutions',
@@ -316,7 +350,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Responsive editorial layout across desktop and mobile devices',
     ],
     screenshotSrc: '/assets/projects/chithrika-desktop.webp',
-    mobileScreenshotSrc: '/assets/projects/chithrika-mobile.webp',
+    desktopFullSrc: '/assets/projects/chithrika-desktop-preview.webp',
+    desktopFullSize: { width: 1280, height: 860 },
+    mobileFullSrc: '/assets/projects/chithrika-mobile-preview.webp',
+    mobileFullSize: { width: 585, height: 1260 },
     liveUrl: 'https://chithrika-digital-studio.pattisrinivas132.workers.dev/',
     assetNote:
       'Live website preview captured from the deployed Chithrika Digital Studio production build.',
@@ -328,12 +365,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Live Project',
     shortDescription:
       'A modern clothing storefront with organised product collections, interactive browsing and shopping features.',
+    introCopy:
+      'A modern fashion storefront bringing together organized clothing collections, product discovery, latest offers and a responsive shopping bag experience.',
     overview:
-      'A modern clothing storefront designed for Vastraa, presenting organised apparel collections, curated offers and sale highlights, interactive product browsing, search, and shopping bag features.',
+      'Vastraa needed an approachable online clothing storefront where shoppers can browse organized collections, explore featured offers and discounts, search for pieces quickly and manage selections in a shopping bag across desktop and mobile.',
     requirement:
       'Build an inviting online clothing storefront where customers can browse collections by category, explore latest offers and discounts, search products, and add items to a shopping bag smoothly across desktop and mobile.',
     solution:
       'Designed an editorial fashion storefront structured around category discovery, dedicated offer and sale sections, interactive product browsing, and a responsive shopping bag experience.',
+    creativeChallenges: [
+      {
+        title: 'Curated collections',
+        description:
+          'Structure apparel categories, featured highlights and seasonal sections so visitors can scan collections cleanly without visual clutter.',
+      },
+      {
+        title: 'Easy product discovery',
+        description:
+          'Make latest offers, sale picks, category filters and product search immediately accessible so shoppers find relevant styles with fewer steps.',
+      },
+      {
+        title: 'Smooth shopping bag experience',
+        description:
+          'Keep product selection and shopping bag access consistent and effortless across both desktop browsing and smaller mobile screens.',
+      },
+    ],
+    outcome:
+      'A live, responsive fashion storefront featuring organized collections, category browsing, search, dedicated offer and sale sections and an accessible shopping bag experience.',
     servicesDelivered: ['Website & Application Development'],
     highlightFeatures: ['Product Catalogue', 'Shopping Bag', 'Offers'],
     homeTags: ['E-commerce', 'Website'],
@@ -344,36 +402,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Responsive storefront layout across desktop and mobile screens',
     ],
     screenshotSrc: '/assets/projects/vastraa-desktop.webp',
-    mobileScreenshotSrc: '/assets/projects/vastraa-mobile.webp',
+    desktopFullSrc: '/assets/projects/vastraa-desktop-preview.webp',
+    desktopFullSize: { width: 1280, height: 860 },
+    mobileFullSrc: '/assets/projects/vastraa-mobile-preview.webp',
+    mobileFullSize: { width: 585, height: 1260 },
     liveUrl: 'https://vastraain.vercel.app/',
     assetNote:
       'Live storefront preview captured from the deployed Vastraa website.',
-  },
-  {
-    slug: 'jewellery-website-concept',
-    name: 'Jewellery Website Concept',
-    category: 'Jewellery Showcase Concept',
-    status: 'Concept',
-    shortDescription:
-      'A modern website concept designed to present jewellery collections through an attractive and organized digital experience.',
-    overview:
-      'An in-house AutomateZero website concept demonstrating how jewellery brands and retail stores can present curated collections with refined visual hierarchy and straightforward customer enquiries.',
-    requirement:
-      'Explore an inviting, easy-to-browse digital storefront structure that lets collections stand out while keeping navigation effortless on every screen size.',
-    solution:
-      'Designed an editorial dark-and-warm-gold showcase concept with structured category browsing, clear product presentation, and accessible business enquiry prompts.',
-    servicesDelivered: ['Website & Application Development'],
-    documentedFeatures: [
-      'Collection-focused product showcase layout',
-      'Category-based browsing structure',
-      'Responsive design across devices',
-      'Business information and customer enquiry presentation',
-    ],
-    previewVariant: 'jewellery-concept',
-    screenshotSrc: CLOUDINARY_MEDIA.projects.jewelleryConcept,
-    liveUrl: null,
-    assetNote:
-      'Concept demonstration created by AutomateZero (not a commissioned client project). Interactive preview frame shown; live demo URL can be attached when hosted.',
   },
 ];
 
@@ -421,9 +456,54 @@ export const ABOUT_CONTENT = {
   closingCta: "Let's Work Together",
 } as const;
 
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'services',
+    question: 'What services do you offer?',
+    answer:
+      'We offer website and app development, business solutions, digital marketing, and AI automation.',
+  },
+  {
+    id: 'process',
+    question: 'How does the project process work?',
+    answer:
+      'We discuss your requirements, plan the project, design, develop, test, and launch it.',
+  },
+  {
+    id: 'technologies',
+    question: 'What technologies do you use?',
+    answer:
+      'We use modern, reliable technologies based on your project requirements.',
+  },
+  {
+    id: 'timeline',
+    question: 'How long does it take to complete a project?',
+    answer:
+      "It depends on the project's size and features. We share an estimated timeline before starting.",
+  },
+  {
+    id: 'support',
+    question: 'Do you provide support after launch?',
+    answer:
+      'Yes. We offer maintenance, updates, and ongoing support based on your needs.',
+  },
+  {
+    id: 'pricing',
+    question: 'How does pricing work?',
+    answer:
+      'Pricing depends on your requirements and project scope. We provide a clear quotation before starting.',
+  },
+  {
+    id: 'ownership',
+    question: 'Will I own my website after completion?',
+    answer:
+      'Ownership and access are agreed upon before development. We aim to give you control over your website and digital assets.',
+  },
+];
+
 export const ROUTE_SEO: Record<string, RouteSeo> = {
   '/': {
-    title: 'AutomateZero | Website Development, Digital Marketing & Automation',
+    title: 'AutomateZero – Digital Solutions for Businesses',
     description:
       'AutomateZero helps small and local businesses grow online with affordable websites, custom applications, digital marketing, and intelligent automation, making it easier to reach customers and simplify everyday operations.',
   },

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -10,16 +11,266 @@ import {
   PORTFOLIO_PROJECTS,
   type PortfolioProject,
 } from '@/data/siteContent';
+import { CaseStudyShowcase } from './CaseStudyShowcase';
 import { ProjectPreviewFrame } from './ProjectPreviewFrame';
 import { Button } from './ui/Button';
 import { OffsetCard } from './ui/OffsetCard';
 
+function LiveCaseStudyView({ project }: { project: PortfolioProject }) {
+  const tags = project.homeTags ?? project.highlightFeatures?.slice(0, 2) ?? [];
+  const relatedProject =
+    PORTFOLIO_PROJECTS.find(
+      (p) => p.slug !== project.slug && p.status === 'Live Project'
+    ) ?? PORTFOLIO_PROJECTS.find((p) => p.slug !== project.slug);
+
+  const desktopSrc = project.desktopFullSrc ?? project.screenshotSrc;
+  const mobileSrc = project.mobileFullSrc ?? project.mobileScreenshotSrc ?? desktopSrc;
+
+  return (
+    <div className="bg-[#F4F4EC] text-[#090909] pt-28 pb-20 sm:pt-32 sm:pb-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Back to Work */}
+        <Link
+          href="/work"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#58584F] hover:text-[#090909] transition-colors rounded-sm"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to Work</span>
+        </Link>
+
+        {/* Project Intro */}
+        <header className="mt-5">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-[#090909]">
+            {project.name}
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#58584F]">
+            {project.introCopy ?? project.shortDescription}
+          </p>
+
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center rounded-md border border-black/[0.08] bg-black/[0.045] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090909]/80"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex self-start sm:self-auto items-center justify-center gap-1.5 rounded-full bg-[#FF957A] px-5 py-2.5 text-sm font-semibold text-[#090909] transition-colors duration-200 hover:bg-[#ffa790]"
+              >
+                <span>Visit Website</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+          </div>
+        </header>
+
+        {/* Overview */}
+        <section
+          aria-labelledby="overview-heading"
+          className="mt-10 border-t border-black/[0.1] pt-10 sm:pt-12"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+            <div className="md:col-span-4">
+              <h2
+                id="overview-heading"
+                className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#090909]"
+              >
+                Overview
+              </h2>
+            </div>
+            <div className="md:col-span-8">
+              <p className="max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#58584F]">
+                {project.overview}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Desktop & Mobile Website Experience */}
+        {desktopSrc && mobileSrc && (
+          <section
+            aria-label={`${project.name} desktop and mobile website previews`}
+            className="mt-10 sm:mt-14"
+          >
+            <CaseStudyShowcase
+              projectName={project.name}
+              desktopSrc={desktopSrc}
+              desktopWidth={project.desktopFullSize?.width}
+              desktopHeight={project.desktopFullSize?.height}
+              mobileSrc={mobileSrc}
+              mobileWidth={project.mobileFullSize?.width}
+              mobileHeight={project.mobileFullSize?.height}
+            />
+          </section>
+        )}
+
+        {/* Creative Challenges */}
+        {project.creativeChallenges && project.creativeChallenges.length > 0 && (
+          <section
+            aria-labelledby="challenges-heading"
+            className="mt-14 sm:mt-16 border-t border-black/[0.1] pt-10 sm:pt-12"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+              <div className="md:col-span-4">
+                <h2
+                  id="challenges-heading"
+                  className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#090909]"
+                >
+                  Creative Challenges
+                </h2>
+              </div>
+              <div className="md:col-span-8 divide-y divide-black/[0.1]">
+                {project.creativeChallenges.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    className={idx === 0 ? 'pb-6' : idx === project.creativeChallenges!.length - 1 ? 'pt-6' : 'py-6'}
+                  >
+                    <span className="font-mono text-xs font-semibold text-[#C4452B] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="mt-1.5 font-display text-lg sm:text-xl font-semibold tracking-tight text-[#090909]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-[#58584F]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* The Outcome */}
+        {project.outcome && (
+          <section
+            aria-labelledby="outcome-heading"
+            className="mt-12 sm:mt-14 border-t border-black/[0.1] pt-10 sm:pt-12"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+              <div className="md:col-span-4">
+                <h2
+                  id="outcome-heading"
+                  className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#090909]"
+                >
+                  The Outcome
+                </h2>
+              </div>
+              <div className="md:col-span-8">
+                <p className="max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#58584F]">
+                  {project.outcome}
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* More Projects & CTA */}
+        <section
+          aria-labelledby="more-projects-heading"
+          className="mt-14 sm:mt-16 border-t border-black/[0.1] pt-10 sm:pt-12"
+        >
+          <div className="flex items-baseline justify-between gap-4">
+            <h2
+              id="more-projects-heading"
+              className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#090909]"
+            >
+              More Projects
+            </h2>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#58584F] hover:text-[#090909] transition-colors"
+            >
+              <span>All Work</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+            {relatedProject && (
+              <Link
+                href={`/work/${relatedProject.slug}`}
+                className="group grid grid-cols-[120px_1fr] sm:grid-cols-[176px_1fr] overflow-hidden rounded-2xl bg-[#141414] text-white transition-colors duration-200 border border-white/[0.06] hover:border-[#FF957A]/35"
+              >
+                <div className="relative h-full min-h-[124px] overflow-hidden bg-[#0d0d0d]">
+                  {relatedProject.screenshotSrc && (
+                    <Image
+                      src={relatedProject.screenshotSrc}
+                      alt={`${relatedProject.name} website thumbnail`}
+                      fill
+                      sizes="180px"
+                      loading="lazy"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  )}
+                </div>
+                <div className="flex items-end justify-between gap-3 p-5 sm:p-6">
+                  <div className="min-w-0 self-center">
+                    <h3 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white">
+                      {relatedProject.name}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm text-white/60">
+                      {relatedProject.category}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="h-5 w-5 shrink-0 text-[#FF957A] transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            )}
+
+            <Link
+              href="/#contact"
+              className="group flex flex-col justify-between gap-5 rounded-2xl bg-[#FF957A] p-6 sm:p-7 text-[#090909] transition-colors duration-200 hover:bg-[#ffa790]"
+            >
+              <div>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+                  Let&apos;s discuss your project.
+                </h3>
+                <p className="mt-1.5 text-sm sm:text-[15px] text-[#090909]/80">
+                  Tell us what you&apos;d like to build.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <span>Get in touch</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
 export function WorkDetailView({ project }: { project: PortfolioProject }) {
+  if (project.status === 'Live Project') {
+    return <LiveCaseStudyView project={project} />;
+  }
+
   const otherProjects = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug);
 
   return (
     <div>
-      {/* Obsidian Detail Hero */}
+      {/* Obsidian Detail Hero for Concept Projects */}
       <section
         data-nav-surface="dark"
         className="relative overflow-hidden bg-[#090909] text-white pt-24 pb-14 sm:pt-28 sm:pb-20"

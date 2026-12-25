@@ -1,230 +1,156 @@
-'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO_PROJECTS } from '@/data/siteContent';
 
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import {
-  PORTFOLIO_PROJECTS,
-  type ProjectStatus,
-} from '@/data/siteContent';
-import { ProjectPreviewFrame } from './ProjectPreviewFrame';
-import { Button } from './ui/Button';
-import {
-  HighlightWipe,
-  LineReveal,
-  OffsetCard,
-  Reveal,
-  ScrollCard,
-  SectionBadge,
-} from './ui/ScrollMotion';
-
-type FilterValue = 'All' | ProjectStatus;
+const PROJECT_LABELS: Record<string, string> = {
+  'chithrika-digital-studio': '01 / PHOTOGRAPHY',
+  vastraa: '02 / FASHION',
+};
 
 export function WorkArchiveView() {
-  const [filter, setFilter] = useState<FilterValue>('All');
-
-  const filteredProjects =
-    filter === 'All'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.status === filter);
-
-  const filterOptions: FilterValue[] = ['All', 'Live Project', 'Concept'];
+  const projects = PORTFOLIO_PROJECTS.filter(
+    (project) => project.status === 'Live Project'
+  );
 
   return (
-    <div>
-      {/* Obsidian Hero */}
-      <section
-        data-nav-surface="dark"
-        className="relative overflow-hidden bg-[#090909] text-white pt-28 pb-16 sm:pt-32 sm:pb-24"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black_30%,transparent_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 inset-x-0 h-[30rem] bg-[radial-gradient(ellipse_60%_55%_at_50%_35%,rgba(255,155,125,0.14),rgba(255,142,163,0.07)_46%,transparent_76%)]"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal immediate>
-            <SectionBadge tone="on-dark" immediate>
-              Our Work
-            </SectionBadge>
-          </Reveal>
-
-          <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold tracking-tight leading-[1.1] text-white">
-            <LineReveal delay={0.08}>Real Ideas. Practical Solutions. </LineReveal>
-            <LineReveal delay={0.16} className="py-2 -my-1 px-2 -mx-2">
-              <HighlightWipe variant="coral" surface="dark" immediate delay={0.32}>
-                Meaningful Experiences.
-              </HighlightWipe>
-            </LineReveal>
-          </h1>
-
-          <Reveal immediate delay={0.24}>
-            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/68">
-              Explore selected projects, website concepts, and digital experiences created by AutomateZero. Every project begins with understanding a requirement and turning it into a practical solution.
+    <div className="bg-[#F4F4EC] text-[#090909] pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Page Intro */}
+        <header className="pb-12 sm:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#090909]">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#FF957A]"
+              />
+              <span>Selected Work</span>
             </p>
-          </Reveal>
+            <h1 className="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.25rem)] font-bold tracking-[-0.03em] leading-[1.03] text-[#090909]">
+              Work that speaks
+              <br className="hidden sm:block" /> for itself.
+            </h1>
+          </div>
 
-          <Reveal immediate delay={0.3} className="mt-9">
-            <div
-              role="group"
-              aria-label="Filter projects by type"
-              className="inline-flex flex-wrap items-center gap-2"
-            >
-              {filterOptions.map((option) => {
-                const active = filter === option;
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setFilter(option)}
-                    className={`rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
-                      active
-                        ? 'bg-gradient-to-r from-[#FF9B7D] to-[#FF879B] text-[#090909]'
-                        : 'border border-white/15 bg-white/[0.04] text-white hover:bg-white/10'
+          <p className="max-w-sm text-base sm:text-[17px] leading-relaxed text-[#58584F]">
+            Websites designed for real businesses.
+            <br />
+            Explore the projects behind our work.
+          </p>
+        </header>
+
+        {/* Alternating Editorial Project Showcase */}
+        <section aria-label="Selected projects">
+          {projects.map((project, idx) => {
+            const isReversed = idx % 2 === 1;
+            const label =
+              PROJECT_LABELS[project.slug] ??
+              `${String(idx + 1).padStart(2, '0')} / ${project.category.toUpperCase()}`;
+            const metaLine = (
+              project.homeTags ??
+              project.highlightFeatures?.slice(0, 2) ??
+              [project.category]
+            ).join(' · ');
+
+            return (
+              <article
+                key={project.slug}
+                className="border-t border-black/[0.1] py-12 sm:py-16 lg:py-20"
+              >
+                <div
+                  className={`grid grid-cols-1 gap-8 lg:gap-12 items-center ${
+                    isReversed
+                      ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.86fr)]'
+                      : 'lg:grid-cols-[minmax(0,1.86fr)_minmax(0,1fr)]'
+                  }`}
+                >
+                  {/* Large Static Desktop Screenshot — always first on mobile/tablet */}
+                  <div className={isReversed ? 'lg:order-2' : 'lg:order-1'}>
+                    <Link
+                      href={`/work/${project.slug}`}
+                      aria-label={`View ${project.name} project`}
+                      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#141414] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C41E45]"
+                    >
+                      {project.screenshotSrc && (
+                        <Image
+                          src={project.screenshotSrc}
+                          alt={`${project.name} desktop website screenshot`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 62vw"
+                          priority={idx === 0}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                        />
+                      )}
+                    </Link>
+                  </div>
+
+                  {/* Editorial Project Details */}
+                  <div
+                    className={`flex flex-col justify-center ${
+                      isReversed ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    {option === 'All' ? 'All Work' : option}
-                  </button>
-                );
-              })}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#58584F]">
+                      {label}
+                    </p>
+                    <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight leading-[1.08] text-[#090909]">
+                      {project.name}
+                    </h2>
+                    <p className="mt-3 text-sm sm:text-[15px] text-[#58584F]">
+                      {metaLine}
+                    </p>
 
-      {/* Portfolio Cards on Warm Paper */}
-      <section className="bg-[#f4f4ec] py-20 sm:py-24 overflow-x-clip">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
-          {filteredProjects.map((project, idx) => {
-            const isFeaturedDark = idx === 0;
-            return (
-              <ScrollCard key={project.slug} exitStart={0.76} exitEnd={0.98}>
-                <OffsetCard
-                  as="article"
-                  tone={isFeaturedDark ? 'dark' : 'light'}
-                  innerClassName="grid grid-cols-1 lg:grid-cols-12 items-stretch"
-                >
-                  <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#FF957A]/20">
-                    <ProjectPreviewFrame project={project} />
-                  </div>
-
-                  <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-7">
-                    <div>
-                      <div
-                        className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs ${
-                          isFeaturedDark ? 'text-white/60' : 'text-[#58584F]'
-                        }`}
+                    <div className="mt-7 border-t border-black/[0.1] pt-5">
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="group inline-flex w-full items-center justify-between gap-4 rounded-sm text-sm sm:text-[15px] font-semibold text-[#090909] transition-colors hover:text-[#C41E45] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C41E45]"
                       >
+                        <span>View project</span>
                         <span
-                          className={`font-mono font-medium ${
-                            isFeaturedDark ? 'text-[#FF957A]' : 'text-[#C41E45]'
-                          }`}
+                          aria-hidden="true"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FF957A] text-[#090909] transition-colors duration-200 group-hover:bg-[#ffa790]"
                         >
-                          {project.status}
+                          <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{project.category}</span>
-                      </div>
-
-                      <h2
-                        className={`mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.14] ${
-                          isFeaturedDark ? 'text-white' : 'text-[#090909]'
-                        }`}
-                      >
-                        {project.name}
-                      </h2>
-
-                      <p
-                        className={`mt-3.5 text-sm sm:text-base leading-relaxed ${
-                          isFeaturedDark ? 'text-white/70' : 'text-[#58584F]'
-                        }`}
-                      >
-                        {project.shortDescription}
-                      </p>
-
-                      <ul
-                        className={`mt-5 space-y-2.5 border-t pt-4 text-sm ${
-                          isFeaturedDark
-                            ? 'border-white/10 text-white/80'
-                            : 'border-black/10 text-[#090909]'
-                        }`}
-                      >
-                        {project.documentedFeatures.slice(0, 3).map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5">
-                            <Check
-                              className={`mt-1 h-3.5 w-3.5 shrink-0 ${
-                                isFeaturedDark ? 'text-[#FF957A]' : 'text-[#C41E45]'
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div
-                      className={`pt-5 border-t flex flex-wrap items-center justify-between gap-3 ${
-                        isFeaturedDark ? 'border-white/12' : 'border-black/10'
-                      }`}
-                    >
-                      <Button
-                        to={`/work/${project.slug}`}
-                        variant={isFeaturedDark ? 'primary' : 'dark'}
-                        size="md"
-                      >
-                        <span>Inspect Project Details</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                            isFeaturedDark
-                              ? 'text-[#FF957A] hover:text-white'
-                              : 'text-[#C41E45] hover:text-[#090909]'
-                          }`}
-                        >
-                          <span>Live Site</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
+                      </Link>
                     </div>
                   </div>
-                </OffsetCard>
-              </ScrollCard>
+                </div>
+              </article>
             );
           })}
-        </div>
-      </section>
+        </section>
 
-      {/* Coral Closing CTA */}
-      <section
-        data-nav-surface="coral"
-        className="bg-gradient-to-br from-[#FFA88C] via-[#FF8EA3] to-[#FFA6B8] py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#090909]">
-              Have a Similar Idea? Let&apos;s Discuss It.
+        {/* Contact CTA */}
+        <section
+          aria-labelledby="work-cta-heading"
+          className="border-t border-black/[0.1] pt-12 sm:pt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        >
+          <div>
+            <h2
+              id="work-cta-heading"
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#090909]"
+            >
+              Let&apos;s discuss your project.
             </h2>
-            <p className="mt-3 text-base sm:text-lg leading-relaxed text-[#090909]/75">
-              Whether you are launching a new business website or updating an existing digital presence, we can plan the right approach together.
+            <p className="mt-2 text-sm sm:text-base text-[#58584F]">
+              Tell us what you&apos;d like to build.
             </p>
           </div>
-          <Button to="/" hash="contact" variant="dark" size="lg" className="self-start md:self-auto">
-            <span>Start a Conversation</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </div>
-      </section>
+
+          <Link
+            href="/#contact"
+            className="group inline-flex self-start sm:self-auto shrink-0 items-center justify-center gap-2 rounded-full bg-[#FF957A] px-6 py-3 text-sm font-semibold text-[#090909] transition-colors duration-200 hover:bg-[#ffa790] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C41E45]"
+          >
+            <span>Get in touch</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }
