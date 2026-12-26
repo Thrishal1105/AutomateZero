@@ -300,6 +300,110 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
+    slug: 'auren-interiors',
+    name: 'AUREN Interiors',
+    category: '3D Interior Design Website',
+    status: 'Concept',
+    shortDescription:
+      'An immersive interior design showroom that lets visitors explore designed rooms through a continuous, scroll-driven 3D walkthrough.',
+    introCopy:
+      'An immersive 3D interior design showroom concept with continuous scroll-driven room exploration, glass-effect navigation and a consultation form demonstration.',
+    overview:
+      'An immersive interior design showroom that lets visitors explore beautifully designed rooms through a continuous, scroll-driven 3D walkthrough.',
+    requirement:
+      'Create a realistic showroom experience with continuous camera movement, natural lighting, refined materials and readable content across desktop and mobile devices.',
+    solution:
+      'Designed a cinematic digital showroom concept featuring 14 sections, interactive room exploration, glass-effect navigation and a consultation form demonstration.',
+    creativeChallenges: [
+      {
+        title: 'Continuous camera movement',
+        description:
+          'Guide visitors smoothly through designed showroom spaces with natural lighting, refined materials and balanced pacing.',
+      },
+      {
+        title: 'Readable content',
+        description:
+          'Keep room details, headings and glass-effect navigation clear and legible against changing interior scenes.',
+      },
+      {
+        title: 'Desktop & mobile consistency',
+        description:
+          'Preserve a cohesive showroom experience and accessible consultation flow across both desktop and mobile devices.',
+      },
+    ],
+    outcome:
+      'A cinematic digital showroom featuring 14 sections, interactive room exploration, glass-effect navigation and a consultation form demonstration. The experience helps visitors visualize interior design ideas before contacting a studio.',
+    servicesDelivered: ['Website & Application Development'],
+    highlightFeatures: ['3D Walkthrough', '14 Sections', 'Consultation Demo'],
+    homeTags: ['Premium 3D Website'],
+    documentedFeatures: [
+      'Continuous scroll-driven 3D showroom walkthrough',
+      '14 curated sections with interactive room exploration',
+      'Glass-effect navigation bar and readable overlay typography',
+      'Consultation form demonstration across desktop and mobile devices',
+    ],
+    screenshotSrc: '/assets/projects/auren-desktop.webp',
+    desktopFullSrc: '/assets/projects/auren-desktop-preview.webp',
+    desktopFullSize: { width: 1280, height: 860 },
+    mobileFullSrc: '/assets/projects/auren-mobile-preview.webp',
+    mobileFullSize: { width: 585, height: 1260 },
+    liveUrl: 'https://aureninteriors.vercel.app/',
+    assetNote:
+      'Static desktop and mobile preview captures from the AUREN Interiors showcase concept website.',
+  },
+  {
+    slug: 'vastraa',
+    name: 'Vastraa',
+    category: 'Fashion E-commerce',
+    status: 'Live Project',
+    shortDescription:
+      'A modern clothing storefront with organised product collections, interactive browsing and shopping features.',
+    introCopy:
+      'A modern fashion storefront bringing together organized clothing collections, product discovery, latest offers and a responsive shopping bag experience.',
+    overview:
+      'Vastraa needed an approachable online clothing storefront where shoppers can browse organized collections, explore featured offers and discounts, search for pieces quickly and manage selections in a shopping bag across desktop and mobile.',
+    requirement:
+      'Build an inviting online clothing storefront where customers can browse collections by category, explore latest offers and discounts, search products, and add items to a shopping bag smoothly across desktop and mobile.',
+    solution:
+      'Designed an editorial fashion storefront structured around category discovery, dedicated offer and sale sections, interactive product browsing, and a responsive shopping bag experience.',
+    creativeChallenges: [
+      {
+        title: 'Curated collections',
+        description:
+          'Structure apparel categories, featured highlights and seasonal sections so visitors can scan collections cleanly without visual clutter.',
+      },
+      {
+        title: 'Easy product discovery',
+        description:
+          'Make latest offers, sale picks, category filters and product search immediately accessible so shoppers find relevant styles with fewer steps.',
+      },
+      {
+        title: 'Smooth shopping bag experience',
+        description:
+          'Keep product selection and shopping bag access consistent and effortless across both desktop browsing and smaller mobile screens.',
+      },
+    ],
+    outcome:
+      'A live, responsive fashion storefront featuring organized collections, category browsing, search, dedicated offer and sale sections and an accessible shopping bag experience.',
+    servicesDelivered: ['Website & Application Development'],
+    highlightFeatures: ['Product Catalogue', 'Shopping Bag', 'Offers'],
+    homeTags: ['E-commerce', 'Website'],
+    documentedFeatures: [
+      'Organised product catalogue with category browsing and search',
+      'Interactive shopping bag experience for browsing and selecting apparel',
+      'Dedicated Latest Offers, Sale, and discount sections',
+      'Responsive storefront layout across desktop and mobile screens',
+    ],
+    screenshotSrc: '/assets/projects/vastraa-desktop.webp',
+    desktopFullSrc: '/assets/projects/vastraa-desktop-preview.webp',
+    desktopFullSize: { width: 1280, height: 860 },
+    mobileFullSrc: '/assets/projects/vastraa-mobile-preview.webp',
+    mobileFullSize: { width: 585, height: 1260 },
+    liveUrl: 'https://vastraain.vercel.app/',
+    assetNote:
+      'Live storefront preview captured from the deployed Vastraa website.',
+  },
+  {
     slug: 'chithrika-digital-studio',
     name: 'Chithrika Digital Studio',
     category: 'Photography & Visual Services',
@@ -357,58 +461,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://chithrika-digital-studio.pattisrinivas132.workers.dev/',
     assetNote:
       'Live website preview captured from the deployed Chithrika Digital Studio production build.',
-  },
-  {
-    slug: 'vastraa',
-    name: 'Vastraa',
-    category: 'Fashion E-commerce',
-    status: 'Live Project',
-    shortDescription:
-      'A modern clothing storefront with organised product collections, interactive browsing and shopping features.',
-    introCopy:
-      'A modern fashion storefront bringing together organized clothing collections, product discovery, latest offers and a responsive shopping bag experience.',
-    overview:
-      'Vastraa needed an approachable online clothing storefront where shoppers can browse organized collections, explore featured offers and discounts, search for pieces quickly and manage selections in a shopping bag across desktop and mobile.',
-    requirement:
-      'Build an inviting online clothing storefront where customers can browse collections by category, explore latest offers and discounts, search products, and add items to a shopping bag smoothly across desktop and mobile.',
-    solution:
-      'Designed an editorial fashion storefront structured around category discovery, dedicated offer and sale sections, interactive product browsing, and a responsive shopping bag experience.',
-    creativeChallenges: [
-      {
-        title: 'Curated collections',
-        description:
-          'Structure apparel categories, featured highlights and seasonal sections so visitors can scan collections cleanly without visual clutter.',
-      },
-      {
-        title: 'Easy product discovery',
-        description:
-          'Make latest offers, sale picks, category filters and product search immediately accessible so shoppers find relevant styles with fewer steps.',
-      },
-      {
-        title: 'Smooth shopping bag experience',
-        description:
-          'Keep product selection and shopping bag access consistent and effortless across both desktop browsing and smaller mobile screens.',
-      },
-    ],
-    outcome:
-      'A live, responsive fashion storefront featuring organized collections, category browsing, search, dedicated offer and sale sections and an accessible shopping bag experience.',
-    servicesDelivered: ['Website & Application Development'],
-    highlightFeatures: ['Product Catalogue', 'Shopping Bag', 'Offers'],
-    homeTags: ['E-commerce', 'Website'],
-    documentedFeatures: [
-      'Organised product catalogue with category browsing and search',
-      'Interactive shopping bag experience for browsing and selecting apparel',
-      'Dedicated Latest Offers, Sale, and discount sections',
-      'Responsive storefront layout across desktop and mobile screens',
-    ],
-    screenshotSrc: '/assets/projects/vastraa-desktop.webp',
-    desktopFullSrc: '/assets/projects/vastraa-desktop-preview.webp',
-    desktopFullSize: { width: 1280, height: 860 },
-    mobileFullSrc: '/assets/projects/vastraa-mobile-preview.webp',
-    mobileFullSize: { width: 585, height: 1260 },
-    liveUrl: 'https://vastraain.vercel.app/',
-    assetNote:
-      'Live storefront preview captured from the deployed Vastraa website.',
   },
 ];
 

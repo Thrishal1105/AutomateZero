@@ -16,12 +16,15 @@ import { ProjectPreviewFrame } from './ProjectPreviewFrame';
 import { Button } from './ui/Button';
 import { OffsetCard } from './ui/OffsetCard';
 
-function LiveCaseStudyView({ project }: { project: PortfolioProject }) {
+function EditorialCaseStudyView({ project }: { project: PortfolioProject }) {
   const tags = project.homeTags ?? project.highlightFeatures?.slice(0, 2) ?? [];
+  const currentIndex = PORTFOLIO_PROJECTS.findIndex(
+    (p) => p.slug === project.slug
+  );
   const relatedProject =
-    PORTFOLIO_PROJECTS.find(
-      (p) => p.slug !== project.slug && p.status === 'Live Project'
-    ) ?? PORTFOLIO_PROJECTS.find((p) => p.slug !== project.slug);
+    PORTFOLIO_PROJECTS[(currentIndex + 1) % PORTFOLIO_PROJECTS.length] ??
+    PORTFOLIO_PROJECTS.find((p) => p.slug !== project.slug);
+  const isConcept = project.status === 'Concept';
 
   const desktopSrc = project.desktopFullSrc ?? project.screenshotSrc;
   const mobileSrc = project.mobileFullSrc ?? project.mobileScreenshotSrc ?? desktopSrc;
@@ -50,14 +53,21 @@ function LiveCaseStudyView({ project }: { project: PortfolioProject }) {
 
           <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center rounded-md border border-black/[0.08] bg-black/[0.045] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090909]/80"
-                >
-                  {tag}
+              {/* {isConcept && (
+                <span className="inline-flex items-center rounded-md border border-[#C4452B]/25 bg-[#FF957A]/18 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9E2E1A]">
+                  Showcase / Concept Project
                 </span>
-              ))}
+              )} */}
+              {tags
+                .filter((tag) => !(isConcept && tag.toLowerCase() === 'concept'))
+                .map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center rounded-md border border-black/[0.08] bg-black/[0.045] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090909]/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
             </div>
 
             {project.liveUrl && (
@@ -262,8 +272,11 @@ function LiveCaseStudyView({ project }: { project: PortfolioProject }) {
 }
 
 export function WorkDetailView({ project }: { project: PortfolioProject }) {
-  if (project.status === 'Live Project') {
-    return <LiveCaseStudyView project={project} />;
+  if (
+    project.status === 'Live Project' ||
+    (project.desktopFullSrc && project.creativeChallenges?.length)
+  ) {
+    return <EditorialCaseStudyView project={project} />;
   }
 
   const otherProjects = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug);

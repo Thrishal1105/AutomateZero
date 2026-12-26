@@ -28,7 +28,7 @@ const ContactFormSection = dynamic(() =>
 );
 
 export function HomeView() {
-  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 2);
+  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 3);
 
   return (
     <div>
@@ -80,7 +80,7 @@ export function HomeView() {
             </Link>
           </Reveal>
 
-          <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
             {featuredProjects.map((project, idx) => {
               const tags = project.homeTags ?? project.highlightFeatures?.slice(0, 2) ?? [];
               return (
@@ -101,7 +101,7 @@ export function HomeView() {
                           src={project.screenshotSrc}
                           alt={`${project.name} desktop website screenshot`}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           loading="lazy"
                           className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                         />

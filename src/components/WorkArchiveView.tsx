@@ -4,14 +4,13 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '@/data/siteContent';
 
 const PROJECT_LABELS: Record<string, string> = {
-  'chithrika-digital-studio': '01 / PHOTOGRAPHY',
+  'auren-interiors': '01 / PREMIUM 3D INTERIORS',
   vastraa: '02 / FASHION',
+  'chithrika-digital-studio': '03 / PHOTOGRAPHY',
 };
 
 export function WorkArchiveView() {
-  const projects = PORTFOLIO_PROJECTS.filter(
-    (project) => project.status === 'Live Project'
-  );
+  const projects = PORTFOLIO_PROJECTS;
 
   return (
     <div className="bg-[#F4F4EC] text-[#090909] pt-28 pb-16 sm:pt-36 sm:pb-24">
@@ -58,11 +57,10 @@ export function WorkArchiveView() {
                 className="border-t border-black/[0.1] py-12 sm:py-16 lg:py-20"
               >
                 <div
-                  className={`grid grid-cols-1 gap-8 lg:gap-12 items-center ${
-                    isReversed
-                      ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.86fr)]'
-                      : 'lg:grid-cols-[minmax(0,1.86fr)_minmax(0,1fr)]'
-                  }`}
+                  className={`grid grid-cols-1 gap-8 lg:gap-12 items-center ${isReversed
+                    ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.86fr)]'
+                    : 'lg:grid-cols-[minmax(0,1.86fr)_minmax(0,1fr)]'
+                    }`}
                 >
                   {/* Large Static Desktop Screenshot — always first on mobile/tablet */}
                   <div className={isReversed ? 'lg:order-2' : 'lg:order-1'}>
@@ -87,9 +85,8 @@ export function WorkArchiveView() {
 
                   {/* Editorial Project Details */}
                   <div
-                    className={`flex flex-col justify-center ${
-                      isReversed ? 'lg:order-1' : 'lg:order-2'
-                    }`}
+                    className={`flex flex-col justify-center ${isReversed ? 'lg:order-1' : 'lg:order-2'
+                      }`}
                   >
                     <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#58584F]">
                       {label}
