@@ -20,7 +20,7 @@ export interface ServiceCategory {
   ctaLabel: string;
 }
 
-export type ProjectStatus = 'Live Project' | 'Client Project' | 'Concept' | 'Demo';
+export type ProjectStatus = 'Live Project' | 'Client Project' | 'Showcase' | 'Concept' | 'Demo';
 
 export interface PortfolioProject {
   slug: string;
@@ -350,6 +350,58 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://aureninteriors.vercel.app/',
     assetNote:
       'Static desktop and mobile preview captures from the AUREN Interiors showcase concept website.',
+  },
+  {
+    slug: 'forge-01-fitness',
+    name: 'FORGE 01 Fitness',
+    category: 'Premium 3D Website',
+    status: 'Showcase',
+    shortDescription:
+      'An immersive 3D fitness website showcasing premium gym spaces, detailed training equipment and a scroll-driven virtual walkthrough.',
+    introCopy:
+      'An immersive 3D fitness website showcasing premium gym spaces, detailed training equipment and a scroll-driven virtual walkthrough.',
+    overview:
+      'FORGE 01 Fitness showcases how a premium gym can present its training facilities, equipment and membership enquiry experience through an interactive virtual tour.',
+    requirement:
+      'Create believable equipment, materials, lighting and connected training spaces with smooth cinematic camera movement and responsive performance across desktop and mobile.',
+    solution:
+      'Designed an immersive 3D fitness website featuring connected training halls, interactive equipment exploration, gym timings, location and a trial enquiry form demonstration.',
+    creativeChallenges: [
+      {
+        title: 'Realistic gym environment',
+        description:
+          'Create believable equipment, materials, lighting and connected training spaces that capture the atmosphere of a premium gym.',
+      },
+      {
+        title: 'Cinematic camera movement',
+        description:
+          'Guide visitors smoothly through training zones with detailed equipment close-ups and readable content.',
+      },
+      {
+        title: 'Desktop & mobile experience',
+        description:
+          'Balance immersive 3D visuals with responsive layouts, scrolling performance and an accessible trial enquiry flow.',
+      },
+    ],
+    outcome:
+      'An immersive fitness website showcasing connected training halls, interactive equipment exploration, gym timings, location and a trial enquiry form demonstration.',
+    servicesDelivered: ['Website & Application Development'],
+    highlightFeatures: ['3D Walkthrough', 'Equipment Exploration', 'Trial Enquiry'],
+    homeTags: ['3D Website', 'Fitness'],
+    documentedFeatures: [
+      'Connected 3D training halls with scroll-driven virtual walkthrough',
+      'Interactive equipment exploration with realistic materials and lighting',
+      'Gym timings, location details and responsive mobile layout',
+      'Trial enquiry form demonstration',
+    ],
+    screenshotSrc: '/assets/projects/forge01-desktop.webp',
+    desktopFullSrc: '/assets/projects/forge01-desktop-preview.webp',
+    desktopFullSize: { width: 1280, height: 860 },
+    mobileFullSrc: '/assets/projects/forge01-mobile-preview.webp',
+    mobileFullSize: { width: 585, height: 1260 },
+    liveUrl: 'https://forge01fitness.vercel.app/',
+    assetNote:
+      'Static desktop and mobile preview captures from the deployed FORGE 01 Fitness website.',
   },
   {
     slug: 'vastraa',

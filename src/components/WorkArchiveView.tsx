@@ -5,8 +5,9 @@ import { PORTFOLIO_PROJECTS } from '@/data/siteContent';
 
 const PROJECT_LABELS: Record<string, string> = {
   'auren-interiors': '01 / PREMIUM 3D INTERIORS',
-  vastraa: '02 / FASHION',
-  'chithrika-digital-studio': '03 / PHOTOGRAPHY',
+  'forge-01-fitness': '02 / FITNESS & WELLNESS',
+  vastraa: '03 / FASHION',
+  'chithrika-digital-studio': '04 / PHOTOGRAPHY',
 };
 
 export function WorkArchiveView() {
